@@ -1,0 +1,20 @@
+@model DersProgramiMVC.Models.Ders
+
+@{
+    ViewData["Title"] = "Dersi Düzenle";
+}
+
+<h2>Dersi Düzenle</h2>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="DersID" />
+
+    <div class="form-group">
+        <label asp-for="DersAdi" class="control-label">Ders Adı</label>
+        <input asp-for="DersAdi" class="form-control" />
+    </div>
+
+    </div>
+
+    <button type="submit" class="btn btn-primary">Güncelle</button>
+</form>

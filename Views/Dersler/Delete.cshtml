@@ -1,0 +1,37 @@
+@model DersProgramiMVC.Models.Ders
+
+@{
+    ViewData["Title"] = "Ders Sil";
+}
+
+<h2>Dersi Sil</h2>
+
+<h3>Emin misin?</h3>
+<div>
+    <h4>@Model.DersAdi</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>Öğretmenler</dt>
+        <dd>
+            @if (Model.Ogretmenler != null && Model.Ogretmenler.Any())
+            {
+                <ul>
+                    @foreach (var ogretmen in Model.Ogretmenler)
+                    {
+                        <li>@ogretmen.AdSoyad</li>
+                    }
+                </ul>
+            }
+            else
+            {
+                <span>Öğretmen atanmamış</span>
+            }
+        </dd>
+    </dl>
+    
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="DersID" />
+        <button type="submit" class="btn btn-danger">Sil</button>
+        <a asp-action="Index" class="btn btn-secondary">İptal</a>
+    </form>
+</div>

@@ -1,0 +1,25 @@
+{
+  "Files": [
+    {
+      "Id": "C:\\Users\\ENES\\Desktop\\DersProgramiMVCccotodağıttım aam olmadı basa donmek ıcın bıraktıgım dosya\\obj\\Debug\\net8.0\\scopedcss\\projectbundle\\DersProgramiMVC.bundle.scp.css",
+      "PackagePath": "staticwebassets\\DersProgramiMVC.bundle.scp.css"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.DersProgramiMVC.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.build.DersProgramiMVC.props",
+      "PackagePath": "build\\DersProgramiMVC.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildMultiTargeting.DersProgramiMVC.props",
+      "PackagePath": "buildMultiTargeting\\DersProgramiMVC.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildTransitive.DersProgramiMVC.props",
+      "PackagePath": "buildTransitive\\DersProgramiMVC.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

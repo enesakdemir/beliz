@@ -1,0 +1,14 @@
+@{
+    Layout = "~/Views/Shared/_FormLayout.cshtml";
+}
+@model DersProgramiMVC.Models.Ders
+
+<h2>Dersi Sil</h2>
+
+<p><strong>@Model.DersAdi</strong> adlı dersi silmek istediğinize emin misiniz?</p>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="DersID"/>
+    <button type="submit" class="btn btn-danger">Sil</button>
+    <a href="@Url.Action("Index")" class="btn btn-secondary">İptal</a>
+</form>

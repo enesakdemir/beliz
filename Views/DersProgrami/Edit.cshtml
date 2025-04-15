@@ -1,0 +1,52 @@
+@model DersProgramiMVC.Models.DersProgrami
+
+@{
+    ViewData["Title"] = "Ders Programını Düzenle";
+}
+
+<h2>Ders Programını Düzenle</h2>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="DersProgramiID" />
+    <input type="hidden" asp-for="SinifID" />
+
+    <div class="form-group">
+        <label asp-for="DersID" class="control-label">Ders</label>
+        <select asp-for="DersID" asp-items="@(new SelectList(ViewBag.Dersler, "DersID", "DersAdi"))" class="form-control">
+            <option value="">Ders Seç</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Gun" class="control-label">Gün</label>
+        <select asp-for="Gun" class="form-control">
+            @foreach (var gun in ViewBag.Gunler)
+            {
+                <option value="@gun">@gun</option>
+            }
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="BaslangicSaati" class="control-label">Başlangıç Saati</label>
+        <select asp-for="BaslangicSaati" class="form-control">
+            <option value="08:30">08:30</option>
+            <option value="09:30">09:30</option>
+            <option value="10:30">10:30</option>
+            <option value="11:30">11:30</option>
+            <option value="12:30">12:30</option>
+            <option value="13:30">13:30</option>
+            <option value="14:30">14:30</option>
+            <option value="15:30">15:30</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="OgretmenID" class="control-label">Öğretmen</label>
+        <select asp-for="OgretmenID" asp-items="@(new SelectList(ViewBag.Ogretmenler, "OgretmenID", "AdSoyad"))" class="form-control">
+            <option value="">Öğretmen Seç</option>
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Güncelle</button>
+</form>

@@ -1,0 +1,14 @@
+@{
+    Layout = "~/Views/Shared/_FormLayout.cshtml";
+}
+@model DersProgramiMVC.Models.Ders
+
+<h2>Ders Detayları</h2>
+
+<ul>
+    <li><strong>ID:</strong> @Model.DersID</li>
+    <li><strong>Ders Adı:</strong> @Model.DersAdi</li>
+    <li><strong>Kredi:</strong> @Model.Kredi</li>
+</ul>
+
+<a href="@Url.Action("Index")" class="btn btn-primary">Listeye Geri Dön</a>

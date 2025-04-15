@@ -1,0 +1,23 @@
+@model DersProgramiMVC.Models.Sinif
+
+@{
+    ViewData["Title"] = "Yeni Sınıf Ekle";
+}
+
+<h2>Yeni Sınıf Ekle</h2>
+
+<form asp-action="Create">
+    <div class="form-group">
+        <label asp-for="SinifAdi" class="control-label"></label>
+        <input asp-for="SinifAdi" class="form-control" />
+        <span asp-validation-for="SinifAdi" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="OgrenciSayisi" class="control-label"></label>
+        <input asp-for="OgrenciSayisi" class="form-control" />
+        <span asp-validation-for="OgrenciSayisi" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <button type="submit" class="btn btn-primary">Kaydet</button>
+    </div>
+</form>

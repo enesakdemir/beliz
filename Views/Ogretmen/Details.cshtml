@@ -1,0 +1,11 @@
+@model DersProgramiMVC.Models.Ogretmen
+
+<h2>Öğretmen Detayları</h2>
+
+<ul>
+    <li><strong>ID:</strong> @Model.OgretmenID</li>
+    <li><strong>Ad Soyad:</strong> @Model.AdSoyad</li>
+    <li><strong>Bölüm:</strong> @Model.Bolum</li>
+</ul>
+
+<a href="@Url.Action("Index")" class="btn btn-primary">Listeye Geri Dön</a>

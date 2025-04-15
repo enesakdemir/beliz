@@ -1,0 +1,127 @@
+@model List<DersProgramiMVC.Models.DersProgrami>
+
+@{
+    ViewData["Title"] = "Ders Programı";
+}
+
+<h2>📅 Ders Programı</h2>
+
+<div class="row">
+    <div class="col-md-6">
+        <label for="sinifSec">Sınıf:</label>
+        <select id="sinifSec" class="form-control">
+    <option value="">Seçiniz</option>
+    @if (ViewBag.Siniflar != null)
+    {
+        foreach (var sinif in ViewBag.Siniflar)
+        {
+            @Html.Raw($"<option value='{sinif.SinifID}' {(ViewBag.SeciliSinif == sinif.SinifID ? "selected" : "")}>{sinif.SinifAdi}</option>")
+        }
+    }
+</select>
+
+    </div>
+
+    <div class="col-md-6 mt-4 d-flex flex-wrap justify-content-end gap-2">
+        @using (Html.BeginForm("OtomatikDersDagit", "DersProgrami", FormMethod.Post))
+        {
+            <input type="hidden" name="sinifId" value="@ViewBag.SeciliSinif" />
+            <button type="submit" class="btn btn-primary">📌 Otomatik Ders Dağıt</button>
+        }
+
+        <a href="@Url.Action("Create", "DersProgrami")" class="btn btn-success">➕ Manuel Ders Ekle</a>
+
+        @if (ViewBag.SeciliSinif != null)
+        {
+            <div class="btn-group">
+                <button type="button" class="btn btn-warning dropdown-toggle" data-bs-toggle="dropdown">
+                    ⚙️ İşlemler
+                </button>
+                <ul class="dropdown-menu">
+                    <li>
+                        @if (Model.Any())
+                        {
+                            <a class="dropdown-item" href="@Url.Action("Edit", "DersProgrami", new { id = Model.FirstOrDefault()?.DersProgramiID })">
+                                📝 Dersleri Düzenle
+                            </a>
+                        }
+                        else
+                        {
+                            <a class="dropdown-item disabled" href="#">📝 Dersleri Düzenle (Pasif)</a>
+                        }
+                    </li>
+                    <li>
+                        <a class="dropdown-item text-danger" href="@Url.Action("Delete", "DersProgrami", new { sinifID = ViewBag.SeciliSinif })"
+                           onclick="return confirm('Tüm dersleri silmek istediğine emin misin? Bu işlem geri alınamaz!');">
+                            🗑️ Tüm Dersleri Sil
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        }
+    </div>
+</div>
+
+<table class="table mt-3">
+    <thead>
+        <tr>
+            <th>Saat</th>
+            <th>Pazartesi</th>
+            <th>Salı</th>
+            <th>Çarşamba</th>
+            <th>Perşembe</th>
+            <th>Cuma</th>
+        </tr>
+    </thead>
+    <tbody>
+        @{
+            var saatler = new List<TimeSpan>
+            {
+                new TimeSpan(8, 30, 0),
+                new TimeSpan(9, 30, 0),
+                new TimeSpan(10, 30, 0),
+                new TimeSpan(11, 30, 0),
+                new TimeSpan(12, 30, 0),
+                new TimeSpan(13, 30, 0),
+                new TimeSpan(14, 30, 0),
+                new TimeSpan(15, 30, 0)
+            };
+
+            foreach (var saat in saatler)
+            {
+                <tr>
+                    <td>@($"{saat:hh\\:mm} - {(saat + new TimeSpan(0, 40, 0)):hh\\:mm}")</td>
+                    @for (int j = 0; j < 5; j++)
+                    {
+                        var gun = ViewBag.Gunler[j].ToString();
+                        var ders = Model.FirstOrDefault(d =>
+                            d.BaslangicSaati == saat && d.Gun == gun);
+
+                        <td>
+                            @(ders != null && ders.Ders != null
+                                ? $"{ders.Ders.DersAdi} - {(ders.Ogretmen != null ? ders.Ogretmen.AdSoyad : "Öğretmen Atanmamış")}"
+                                : "-")
+                        </td>
+                    }
+                </tr>
+            }
+        }
+    </tbody>
+</table>
+
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const sinifSec = document.getElementById("sinifSec");
+
+            if (localStorage.getItem("selectedSinif")) {
+                sinifSec.value = localStorage.getItem("selectedSinif");
+            }
+
+            sinifSec.addEventListener("change", function () {
+                localStorage.setItem("selectedSinif", this.value);
+                window.location.href = "@Url.Action("Index", "DersProgrami")?sinifID=" + this.value;
+            });
+        });
+    </script>
+}

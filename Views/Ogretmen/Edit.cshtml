@@ -1,0 +1,16 @@
+@model DersProgramiMVC.Models.Ogretmen
+
+<h2>Öğretmen Düzenle</h2>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="OgretmenID"/>
+    <div class="form-group">
+        <label asp-for="AdSoyad"></label>
+        <input asp-for="AdSoyad" class="form-control"/>
+    </div>
+    <div class="form-group">
+        <label asp-for="Bolum"></label>
+        <input asp-for="Bolum" class="form-control"/>
+    </div>
+    <button type="submit" class="btn btn-primary">Güncelle</button>
+</form>

@@ -1,0 +1,36 @@
+@model DersProgramiMVC.Models.Ogretmen
+
+@{
+    ViewData["Title"] = "Yeni Öğretmen Ekle";
+}
+
+<h2>👨‍🏫 Yeni Öğretmen Ekle</h2>
+
+<form asp-action="Create" method="post">
+    <div class="form-group">
+        <label for="AdSoyad">Ad Soyad</label>
+        <input asp-for="AdSoyad" class="form-control" required />
+        <span asp-validation-for="AdSoyad" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label for="Bolum">Bölüm Seç</label>
+        <select asp-for="Bolum" class="form-control" required>
+            <option value="">Lütfen Bir Bölüm Seçin</option>
+            @foreach (var bolum in ViewBag.Bolumler)
+            {
+                <option value="@bolum">@bolum</option>
+            }
+        </select>
+        <span asp-validation-for="Bolum" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mt-3">
+        <button type="submit" class="btn btn-success">Kaydet</button>
+        <a asp-action="Index" class="btn btn-secondary">Geri</a>
+    </div>
+</form>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

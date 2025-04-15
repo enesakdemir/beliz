@@ -1,0 +1,24 @@
+@model DersProgramiMVC.Models.Ders
+
+@{
+    ViewData["Title"] = "Yeni Ders Ekle";
+}
+
+<h2>📚 Yeni Ders Ekle</h2>
+
+<form asp-action="Create" method="post">
+    <div class="form-group">
+        <label asp-for="DersAdi" class="control-label"></label>
+        <input asp-for="DersAdi" class="form-control" id="DersAdi" required />
+        <span asp-validation-for="DersAdi" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mt-3">
+        <button type="submit" class="btn btn-success">Dersi Ekle</button>
+        <a asp-action="Index" class="btn btn-secondary">Geri</a>
+    </div>
+</form>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

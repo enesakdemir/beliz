@@ -1,0 +1,11 @@
+@model DersProgramiMVC.Models.Ogretmen
+
+<h2>Öğretmeni Sil</h2>
+
+<p><strong>@Model.AdSoyad</strong> adlı öğretmeni silmek istediğinize emin misiniz?</p>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="OgretmenID"/>
+    <button type="submit" class="btn btn-danger">Sil</button>
+    <a href="@Url.Action("Index")" class="btn btn-secondary">İptal</a>
+</form>

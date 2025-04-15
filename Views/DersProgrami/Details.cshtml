@@ -1,0 +1,18 @@
+@{
+    Layout = "~/Views/Shared/_FormLayout.cshtml";
+}
+@model DersProgramiMVC.Models.DersProgrami
+
+<h2>Ders Programı Detayları</h2>
+
+<ul>
+    <li><strong>Ders:</strong> @(Model.Ders?.DersAdi ?? "Ders Atanmamış")</li>
+    <li><strong>Gün:</strong> @Model.Gun</li>
+    <li><strong>Başlangıç Saati:</strong> @Model.BaslangicSaati</li>
+    <li><strong>Süre:</strong> @Model.Sure Saat</li>
+    <li><strong>Öğretmen:</strong> 
+        @(Model.Ogretmen != null ? Model.Ogretmen.AdSoyad : "Öğretmen Atanmamış")
+    </li>
+</ul>
+
+<a href="@Url.Action("Index")" class="btn btn-primary">Listeye Geri Dön</a>

@@ -74,6 +74,8 @@ namespace DersProgramiMVC.Controllers
             return View(sinif);
         }
 
+        [HttpPost]
+        [ValidateAntiForgeryToken]
         public IActionResult Delete(int id)
         {
             var sinif = _context.Siniflar.FirstOrDefault(s => s.SinifID == id);
@@ -82,9 +84,23 @@ namespace DersProgramiMVC.Controllers
                 return NotFound();
             }
 
-            _context.Siniflar.Remove(sinif);
-            _context.SaveChanges();
-            return RedirectToAction(nameof(Index));
+            try
+            {
+                _context.Siniflar.Remove(sinif);
+                _context.SaveChanges();
+                // Başarılı yanıt için JSON döndür
+                return Json(new { success = true, message = "Sınıf başarıyla silindi." });
+            }
+            catch (Microsoft.EntityFrameworkCore.DbUpdateException ex) when (ex.InnerException is Microsoft.Data.SqlClient.SqlException sqlEx && (sqlEx.Number == 547)) // Foreign Key Constraint
+            {
+                // İlişkili kayıtlar varsa hata mesajı döndür
+                return Json(new { success = false, message = "Bu sınıf, ders programında kullanıldığı için silinemez." });
+            }
+            catch (Exception ex)
+            {
+                // Diğer beklenmedik hatalar için genel hata mesajı
+                return Json(new { success = false, message = "Sınıf silinirken beklenmeyen bir hata oluştu: " + ex.Message });
+            }
         }
     }
 }

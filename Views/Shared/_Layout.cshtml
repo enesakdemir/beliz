@@ -1,70 +1,557 @@
-﻿<!DOCTYPE html>
+﻿@using Microsoft.AspNetCore.Identity
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
+<!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - Okul Ders Programı</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-
+    <title>@ViewData["Title"] - Ders Programı Yönetimi</title>
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="~/css/site.css" rel="stylesheet" asp-append-version="true" />
+    @await RenderSectionAsync("Styles", required: false)
 </head>
-<body>
-    <header>
-        <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
-            <div class="container">
-                <a class="navbar-brand" href="@Url.Action("Index", "Home")">
-                    <i class="fa-solid fa-calendar-days"></i> Okul Ders Programı
-                </a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse" id="navbarNav">
-                    <ul class="navbar-nav ms-auto">
-                        <li class="nav-item">
-                            <a class="nav-link" href="@Url.Action("Index", "Home")">
-                                <i class="fa-solid fa-home"></i> Ana Sayfa
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="@Url.Action("Index", "DersProgrami")">
-                                <i class="fa-solid fa-calendar"></i> Ders Programı
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="@Url.Action("Index", "Ogretmen")">
-                                <i class="fa-solid fa-user-tie"></i> Öğretmenler
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="@Url.Action("Index", "Dersler")">
-                                <i class="fa-solid fa-book"></i> Dersler
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="@Url.Action("Index", "Siniflar")">
-                                <i class="fa-solid fa-school"></i> Sınıflar
-                            </a>
-                        </li>
-                    </ul>
+<body data-bs-theme="light">
+    <div class="wrapper">
+        <!-- Sidebar -->
+        <nav id="sidebar" class="active">
+            <div class="sidebar-header">
+                <h3>Ders Programı</h3>
+                <div class="sidebar-toggler">
+                    <button type="button" id="sidebarCollapseToggle" class="btn btn-link text-white">
+                         <i class='bx bx-menu'></i>
+                    </button>
                 </div>
             </div>
+
+            <ul class="list-unstyled components">
+                <li class="@(ViewContext.RouteData.Values["Controller"]?.ToString() == "Home" ? "active" : "")">
+                    <a asp-controller="Home" asp-action="Index">
+                        <i class='bx bx-home'></i>
+                        <span>Ana Sayfa</span>
+                    </a>
+                </li>
+                <!-- Her Zaman Görünür Linkler -->
+                <li class="@(ViewContext.RouteData.Values["Controller"]?.ToString() == "DersProgrami" ? "active" : "")">
+                    <a asp-controller="DersProgrami" asp-action="Index">
+                        <i class='bx bx-calendar'></i>
+                        <span>Ders Programı</span>
+                    </a>
+                </li>
+                
+                @* Yönetim Linkleri - Sadece Admin veya Ogretmen Görsün *@
+                @if (User.IsInRole("Admin") || User.IsInRole("Ogretmen"))
+                {
+                    <li class="@(ViewContext.RouteData.Values["Controller"]?.ToString() == "Ogretmen" ? "active" : "")">
+                         <a asp-controller="Ogretmen" asp-action="Index">
+                             <i class='bx bx-user'></i>
+                             <span>Öğretmenler</span>
+                         </a>
+                     </li>
+                     <li class="@(ViewContext.RouteData.Values["Controller"]?.ToString() == "Siniflar" ? "active" : "")">
+                         <a asp-controller="Siniflar" asp-action="Index">
+                             <i class='bx bx-building'></i>
+                             <span>Sınıflar</span>
+                         </a>
+                     </li>
+                     <li class="@(ViewContext.RouteData.Values["Controller"]?.ToString() == "Dersler" ? "active" : "")">
+                        <a asp-controller="Dersler" asp-action="Index">
+                            <i class='bx bx-book-alt'></i>
+                            <span>Ders Yönetimi</span>
+                        </a>
+                     </li>
+                }
+                 
+                @* Giriş/Kayıt veya Çıkış Butonları - Buradan kaldırıldı *@
+                 @* @if (!SignInManager.IsSignedIn(User)) *@
+                 @* { *@
+                     @* <!-- Giriş Yapılmamışken Görünecek Linkler --> *@
+                     @* <li class="@(ViewContext.RouteData.Values["Controller"]?.ToString() == "Account" && ViewContext.RouteData.Values["Action"]?.ToString() == "Login" ? "active" : "")"> *@
+                         @* <a asp-controller="Account" asp-action="Login"> *@
+                             @* <i class='bx bx-log-in'></i> *@
+                             @* <span>Giriş Yap</span> *@
+                         @* </a> *@
+                     @* </li> *@
+                     @* <li class="@(ViewContext.RouteData.Values["Controller"]?.ToString() == "Account" && ViewContext.RouteData.Values["Action"]?.ToString() == "Register" ? "active" : "")"> *@
+                          @* <a asp-controller="Account" asp-action="Register"> *@
+                             @* <i class='bx bx-user-plus'></i> *@
+                             @* <span>Kayıt Ol</span> *@
+                         @* </a> *@
+                     @* </li> *@
+                 @* } *@
+                 @* Çıkış butonu sidebar altından da kaldırıldı *@
+                @if (User.IsInRole("Admin"))
+                {
+                    <li class="@(ViewContext.RouteData.Values["Controller"]?.ToString() == "Admin" ? "active" : "")">
+                        <a asp-controller="Admin" asp-action="Index">
+                            <i class='bx bx-cog'></i>
+                            <span>Admin Paneli</span>
+                        </a>
+                    </li>
+                }
+            </ul>
+
+             <!-- Sidebar Alt Kısım (Tema Değiştirici ve Çıkış) -->
+            <ul class="list-unstyled CTAs">
+                 <li>
+                     <button class="btn btn-light w-100 d-flex align-items-center justify-content-center" id="theme-toggler" type="button" title="Temayı Değiştir">
+                         <i class='bx bxs-sun me-2' id="theme-icon"></i>
+                         <span class="theme-text">Açık Tema</span>
+                     </button>
+                 </li>
+                 @* @if (User.Identity?.IsAuthenticated == true) *@
+                 @* { *@
+                    @* <li> *@
+                        @* <form asp-controller="Account" asp-action="Logout" method="post" class="d-grid"> *@
+                            @* <button type="submit" class="btn btn-danger d-flex align-items-center justify-content-center"> *@
+                                @* <i class='bx bx-log-out me-2'></i> *@
+                                @* <span>Çıkış Yap (@User.Identity.Name)</span> *@
+                            @* </button> *@
+                        @* </form> *@
+                    @* </li> *@
+                 @* } *@
+            </ul>
         </nav>
-    </header>
-    <main class="container mt-4">
-        @RenderBody()
-    </main>
-    <footer class="bg-light text-center text-lg-start mt-5 py-3">
-        <div class="text-center p-3">
-            &copy; 2025 - Okul Ders Programı
+
+        <!-- Page Content -->
+        <div id="content">
+            <!-- Navbar -->
+            <nav class="navbar navbar-expand-lg bg-body">
+                <div class="container-fluid">
+                    <button type="button" id="sidebarCollapse" class="btn btn-light">
+                        <i class='bx bx-menu'></i>
+                        <span>Menüyü Aç/Kapat</span>
+                    </button>
+
+                    <!-- Navbar Sağ Taraf - Kullanıcı İşlemleri -->
+                    <div class="ms-auto">
+                        <ul class="navbar-nav">
+                            @if (SignInManager.IsSignedIn(User))
+                            {
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                        <i class='bx bxs-user me-1'></i> @UserManager.GetUserName(User)
+                                    </a>
+                                    <ul class="dropdown-menu dropdown-menu-end">
+                                        <li>
+                                            <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                                                <button type="submit" class="dropdown-item">
+                                                    <i class='bx bx-log-out me-2'></i>Çıkış Yap
+                                                </button>
+                                            </form>
+                                        </li>
+                                         @* İleride buraya profil linki eklenebilir *@
+                                        @* <li><a class="dropdown-item" asp-controller="Manage" asp-action="Index" title="Manage">Profilim</a></li> *@
+                                    </ul>
+                                </li>
+                            }
+                            else
+                            {
+                                <li class="nav-item @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Account" && ViewContext.RouteData.Values["Action"]?.ToString() == "Register" ? "active" : "")">
+                                    <a class="nav-link" asp-controller="Account" asp-action="Register">
+                                         <i class='bx bx-user-plus me-1'></i> Kayıt Ol
+                                    </a>
+                                </li>
+                                <li class="nav-item @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Account" && ViewContext.RouteData.Values["Action"]?.ToString() == "Login" ? "active" : "")">
+                                     <a class="nav-link" asp-controller="Account" asp-action="Login">
+                                         <i class='bx bx-log-in me-1'></i> Giriş Yap
+                                     </a>
+                                </li>
+                            }
+                        </ul>
+                    </div>
+                    <!-- Navbar Sağ Taraf Bitiş -->
+                </div>
+            </nav>
+
+            <!-- Main Content -->
+            <main class="content-wrapper p-4">
+                @RenderBody()
+            </main>
+
+             <footer class="border-top footer text-muted mt-auto py-3 bg-body-tertiary">
+                 <div class="container text-center">
+                     &copy; @DateTime.Now.Year - Ders Programı Yönetimi
+                 </div>
+             </footer>
         </div>
-    </footer>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    @RenderSection("Scripts", required: false)
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    <script>
+        // Sidebar Açma/Kapama
+        $(document).ready(function () {
+            // Hem header'daki hem de content içindeki butonlar için
+            $('#sidebarCollapse, #sidebarCollapseToggle').on('click', function () {
+                $('#sidebar').toggleClass('active');
+                $('#content').toggleClass('active'); // Content'i de kaydırabiliriz
+            });
+
+            // Sayfa ilk yüklendiğinde sidebar durumunu kontrol et (isteğe bağlı)
+             if (localStorage.getItem('sidebarState') === 'active') {
+                 $('#sidebar').addClass('active');
+                 $('#content').addClass('active');
+             }
+
+             // Sidebar durumu değiştiğinde localStorage'a kaydet (isteğe bağlı)
+             $('#sidebar').on('transitionend', function () {
+                 localStorage.setItem('sidebarState', $('#sidebar').hasClass('active') ? 'active' : 'inactive');
+             });
+        });
+
+        // --- Tema Değiştirme Scripti ---
+        const themeToggler = document.getElementById('theme-toggler');
+        const themeIcon = document.getElementById('theme-icon');
+        const themeText = document.querySelector('#theme-toggler .theme-text'); // Tema metnini seç
+        const bodyElement = document.body;
+
+        const getStoredTheme = () => localStorage.getItem('theme') || 'light';
+        const setStoredTheme = theme => localStorage.setItem('theme', theme);
+
+        const setTheme = theme => {
+            bodyElement.setAttribute('data-bs-theme', theme);
+            if (theme === 'dark') {
+                themeIcon.classList.replace('bxs-sun', 'bxs-moon');
+                if(themeText) themeText.textContent = 'Koyu Tema'; // Metni güncelle
+                 // Buton class'larını güncelle (isteğe bağlı)
+                themeToggler.classList.remove('btn-light');
+                themeToggler.classList.add('btn-dark');
+            } else {
+                themeIcon.classList.replace('bxs-moon', 'bxs-sun');
+                 if(themeText) themeText.textContent = 'Açık Tema'; // Metni güncelle
+                 // Buton class'larını güncelle (isteğe bağlı)
+                themeToggler.classList.remove('btn-dark');
+                themeToggler.classList.add('btn-light');
+            }
+            setStoredTheme(theme);
+        }
+
+        setTheme(getStoredTheme()); // Sayfa yüklenince temayı uygula
+
+        themeToggler.addEventListener('click', () => {
+            const currentTheme = getStoredTheme();
+            setTheme(currentTheme === 'dark' ? 'light' : 'dark');
+        });
+        // --- Tema Değiştirme Scripti Bitiş ---
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.3/jquery.validate.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/3.2.11/jquery.validate.unobtrusive.min.js"></script>
+<style>
+:root {
+    --primary: #4e73df; /* Ana Mavi */
+    --secondary: #858796; /* Gri */
+    --success: #1cc88a; /* Yeşil */
+    --info: #36b9cc; /* Turkuaz */
+    --warning: #f6c23e; /* Sarı */
+    --danger: #e74a3b; /* Kırmızı */
+    --light: #f8f9fc; /* Açık Gri (Arka Plan) */
+    --dark: #5a5c69; /* Koyu Gri (Metin) */
+
+    --sidebar-width: 250px;
+    --sidebar-collapsed-width: 80px; /* Küçültülmüş sidebar genişliği */
+    --topbar-height: 70px; /* Navbar Yüksekliği */
+    --sidebar-bg: var(--primary); /* Sidebar arka planı */
+    --sidebar-text: rgba(255, 255, 255, 0.8); /* Sidebar metin rengi */
+    --sidebar-text-active: #fff; /* Aktif link metin rengi */
+    --sidebar-bg-active: rgba(255, 255, 255, 0.1); /* Aktif link arka planı */
+    --sidebar-header-bg: #4668ce; /* Sidebar başlık arka planı */
+}
+
+/* Bootstrap tema değişkenlerini geçersiz kılma (Açık Tema) */
+[data-bs-theme="light"] {
+    --bs-body-bg: var(--light);
+    --bs-body-color: var(--dark);
+    --bs-border-color: #e3e6f0;
+    --bs-tertiary-bg: #ffffff; /* Footer gibi elemanların arka planı */
+    --bs-primary-rgb: 78, 115, 223;
+    --bs-secondary-rgb: 133, 135, 150;
+     /* ... diğer açık tema renkleri */
+
+     #sidebar {
+        background: var(--sidebar-bg);
+        color: var(--sidebar-text);
+     }
+      #sidebar .sidebar-header {
+         background: var(--sidebar-header-bg);
+     }
+     #sidebar ul li a {
+         color: var(--sidebar-text);
+     }
+      #sidebar ul li a:hover,
+      #sidebar ul li.active > a {
+          color: var(--sidebar-text-active);
+          background: var(--sidebar-bg-active);
+      }
+      #content .navbar {
+          background-color: var(--bs-tertiary-bg); /* Navbar açık tema arka planı */
+      }
+      .btn-light { /* Sidebar açma/kapama butonu */
+          background-color: #f8f9fa;
+          border-color: #dee2e6;
+          color: #212529;
+      }
+      .btn-light:hover {
+          background-color: #e2e6ea;
+          border-color: #dae0e5;
+      }
+}
+
+/* Bootstrap tema değişkenlerini geçersiz kılma (Koyu Tema) */
+[data-bs-theme="dark"] {
+    --bs-body-bg: #212529; /* Koyu Ana Arka Plan */
+    --bs-body-color: #dee2e6; /* Koyu Ana Metin Rengi */
+    --bs-border-color: #495057;
+    --bs-tertiary-bg: #343a40; /* Footer, Kart vb. arka plan */
+    --bs-primary-rgb: 108, 99, 255; /* Koyu tema için farklı birincil renk */
+    --bs-secondary-rgb: 108, 117, 125;
+    /* ... diğer koyu tema renkleri */
+
+    #sidebar {
+        /* Koyu tema için sidebar renkleri açık tema ile aynı kalabilir */
+        /* veya isterseniz değiştirebilirsiniz */
+        background: #343a40; /* Örnek: daha koyu sidebar */
+        color: var(--sidebar-text);
+         border-right: 1px solid var(--bs-border-color);
+     }
+     #sidebar .sidebar-header {
+         background: #212529; /* Örnek: daha koyu başlık */
+         border-bottom: 1px solid var(--bs-border-color);
+     }
+      #sidebar ul li a:hover,
+      #sidebar ul li.active > a {
+          color: var(--sidebar-text-active);
+          background: rgba(255, 255, 255, 0.05); /* Koyu temada hover efekti */
+      }
+      #content .navbar {
+          background-color: var(--bs-tertiary-bg) !important; /* Navbar koyu tema arka planı */
+          border-bottom: 1px solid var(--bs-border-color);
+      }
+       /* Sidebar açma/kapama butonu koyu tema */
+       #content .navbar #sidebarCollapse {
+            background-color: #495057;
+            border-color: #6c757d;
+            color: #dee2e6;
+       }
+       #content .navbar #sidebarCollapse:hover {
+           background-color: #5a6268;
+           border-color: #545b62;
+       }
+
+}
+
+
+/* Genel Stiller */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--bs-body-bg); /* Temaya göre değişecek */
+    color: var(--bs-body-color); /* Temaya göre değişecek */
+    min-height: 100vh;
+     display: flex; /* Footer'ı aşağı yapıştırmak için */
+    flex-direction: column; /* Footer'ı aşağı yapıştırmak için */
+}
+
+.wrapper {
+    display: flex;
+    width: 100%;
+    align-items: stretch;
+     flex: 1; /* Footer'ı aşağı yapıştırmak için */
+}
+
+/* Sidebar */
+#sidebar {
+    min-width: var(--sidebar-width);
+    max-width: var(--sidebar-width);
+    transition: all 0.3s;
+    z-index: 1031; /* Navbar'ın üzerinde olabilir */
+    display: flex;
+    flex-direction: column; /* Footer ve butonları aşağı itmek için */
+}
+
+#sidebar.active {
+    margin-left: calc(-1 * var(--sidebar-width)); /* Sidebar'ı sola kaydır */
+}
+
+#sidebar .sidebar-header {
+    padding: 15px 20px; /* Daha kompakt başlık */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+#sidebar .sidebar-header h3 {
+    margin: 0;
+    font-size: 1.3rem; /* Biraz daha küçük başlık */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+#sidebar .sidebar-header .btn {
+    padding: 0.25rem 0.5rem; /* Küçültme butonu */
+}
+
+#sidebar ul.components {
+    padding: 10px 0; /* Daha az padding */
+    overflow-y: auto; /* İçerik taşarsa scroll bar */
+    flex-grow: 1; /* Orta kısmı doldur */
+}
+
+#sidebar ul li a {
+    padding: 12px 20px; /* Daha kompakt linkler */
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    transition: all 0.2s;
+    font-size: 0.95rem;
+}
+
+#sidebar ul li a i {
+    font-size: 1.1rem; /* İkon boyutu */
+    margin-right: 12px; /* İkon ve yazı arası boşluk */
+    min-width: 20px;
+    text-align: center;
+}
+
+#sidebar ul li a span {
+    white-space: nowrap;
+}
+
+
+/* Sidebar Alt Kısım (Butonlar) */
+#sidebar ul.CTAs {
+    padding: 15px;
+    margin-top: auto; /* En alta it */
+    border-top: 1px solid rgba(255, 255, 255, 0.1); /* Ayırıcı çizgi */
+}
+[data-bs-theme="dark"] #sidebar ul.CTAs {
+     border-top: 1px solid var(--bs-border-color);
+}
+
+
+#sidebar ul.CTAs li {
+    margin-bottom: 10px;
+}
+#sidebar ul.CTAs li:last-child {
+    margin-bottom: 0;
+}
+#sidebar ul.CTAs .btn {
+    font-size: 0.9rem;
+    padding: 0.6rem 1rem;
+}
+
+#sidebar ul.CTAs .btn span {
+     white-space: nowrap;
+     overflow: hidden;
+     text-overflow: ellipsis;
+     flex-grow: 1; /* Metnin yayılmasını sağla */
+     text-align: center;
+}
+#sidebar ul.CTAs .btn i {
+     font-size: 1rem; /* Buton ikonları */
+}
+
+
+/* Aktif Sidebar Küçültülmüş Hali */
+#sidebar.active .sidebar-header h3,
+#sidebar.active ul li a span,
+#sidebar.active ul.CTAs .btn span {
+     /*display: none; /* Yazıları gizle */
+     /* Alternatif: daha smooth bir geçiş */
+     opacity: 0;
+     width: 0;
+     overflow: hidden;
+     transition: opacity 0.1s ease-out, width 0.2s ease-out;
+}
+#sidebar.active ul li a i {
+     margin-right: 0;
+}
+#sidebar.active ul.CTAs .btn i {
+     margin-right: 0;
+}
+ #sidebar.active ul.CTAs .btn {
+     justify-content: center; /* İkonu ortala */
+ }
+
+
+/* Content Alanı */
+#content {
+    width: 100%;
+    min-height: 100vh;
+    transition: margin-left 0.3s; /* Sidebar kayma efekti */
+    display: flex;
+    flex-direction: column;
+}
+
+#content.active {
+    /* Bu gerekli olmayabilir eğer sidebar margin ile kayıyorsa */
+}
+
+/* Content Navbar */
+#content .navbar {
+    padding: 0.75rem 1.5rem; /* Navbar padding */
+    /* background: var(--bs-tertiary-bg); Temaya göre değişiyor */
+    /* box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15); */ /* Kaldırıldı, border kullanılıyor */
+    border-bottom: 1px solid var(--bs-border-color);
+    z-index: 1030; /* Sidebar'ın arkasında */
+}
+
+#content .navbar .btn span {
+    margin-left: 5px;
+}
+
+/* Main Content Alanı */
+.content-wrapper {
+    flex-grow: 1; /* Footer'ı aşağı it */
+}
+
+
+/* Footer */
+footer {
+     /* background: var(--bs-tertiary-bg); Temaya göre değişiyor */
+     /* border-top: 1px solid var(--bs-border-color); Temaya göre değişiyor */
+}
+
+
+/* Responsive Tasarım */
+@@media (max-width: 768px) {
+    #sidebar {
+        margin-left: calc(-1 * var(--sidebar-width)); /* Başlangıçta kapalı */
+        position: fixed; /* Mobil görünümde sabit */
+        height: 100%;
+    }
+    #sidebar.active {
+        margin-left: 0; /* Aktifken görünür yap */
+    }
+    #content {
+        margin-left: 0 !important; /* Content her zaman tam genişlik */
+        width: 100%;
+    }
+    #content.active {
+        /* margin-left: var(--sidebar-width); /* Sidebar açılınca contenti it (isteğe bağlı) */
+    }
+     #sidebar .sidebar-header h3 {
+        font-size: 1.1rem; /* Mobilde daha küçük başlık */
+    }
+     #sidebar ul li a {
+        padding: 10px 15px; /* Mobilde daha kompakt linkler */
+    }
+     #sidebar ul li a i {
+         margin-right: 10px;
+    }
+     /* Mobilde sidebar açıkken yazılar görünsün */
+     #sidebar.active .sidebar-header h3,
+     #sidebar.active ul li a span,
+     #sidebar.active ul.CTAs .btn span {
+        opacity: 1;
+        width: auto;
+     }
+}
+
+</style>

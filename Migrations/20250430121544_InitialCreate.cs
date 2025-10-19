@@ -18,7 +18,9 @@ namespace DersProgramiMVC.Migrations
                     DersID = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     DersAdi = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    Kredi = table.Column<int>(type: "int", nullable: false)
+                    Kredi = table.Column<int>(type: "int", nullable: false),
+                    Bolum = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    HaftalikDersSaati = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -32,7 +34,8 @@ namespace DersProgramiMVC.Migrations
                     OgretmenID = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     AdSoyad = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    Bolum = table.Column<string>(type: "nvarchar(max)", nullable: false)
+                    Bolum = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Email = table.Column<string>(type: "nvarchar(max)", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -54,23 +57,46 @@ namespace DersProgramiMVC.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "DersOgretmen",
+                name: "DersOgretmenler",
                 columns: table => new
                 {
-                    DersID = table.Column<int>(type: "int", nullable: false),
-                    OgretmenID = table.Column<int>(type: "int", nullable: false)
+                    OgretmenID = table.Column<int>(type: "int", nullable: false),
+                    DersID = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_DersOgretmen", x => new { x.DersID, x.OgretmenID });
+                    table.PrimaryKey("PK_DersOgretmenler", x => new { x.DersID, x.OgretmenID });
                     table.ForeignKey(
-                        name: "FK_DersOgretmen_Dersler_DersID",
+                        name: "FK_DersOgretmenler_Dersler_DersID",
                         column: x => x.DersID,
                         principalTable: "Dersler",
                         principalColumn: "DersID",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_DersOgretmen_Ogretmenler_OgretmenID",
+                        name: "FK_DersOgretmenler_Ogretmenler_OgretmenID",
+                        column: x => x.OgretmenID,
+                        principalTable: "Ogretmenler",
+                        principalColumn: "OgretmenID",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "OgretmenMusaitlikler",
+                columns: table => new
+                {
+                    OgretmenMusaitlikID = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    OgretmenID = table.Column<int>(type: "int", nullable: false),
+                    Gun = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    BaslangicSaati = table.Column<TimeSpan>(type: "time", nullable: false),
+                    Aciklama = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    OlusturulmaTarihi = table.Column<DateTime>(type: "datetime2", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_OgretmenMusaitlikler", x => x.OgretmenMusaitlikID);
+                    table.ForeignKey(
+                        name: "FK_OgretmenMusaitlikler_Ogretmenler_OgretmenID",
                         column: x => x.OgretmenID,
                         principalTable: "Ogretmenler",
                         principalColumn: "OgretmenID",
@@ -89,7 +115,7 @@ namespace DersProgramiMVC.Migrations
                     Gun = table.Column<string>(type: "nvarchar(20)", maxLength: 20, nullable: false),
                     BaslangicSaati = table.Column<TimeSpan>(type: "time", nullable: false),
                     Sure = table.Column<int>(type: "int", nullable: false),
-                    DersID1 = table.Column<int>(type: "int", nullable: true)
+                    OgretmenID1 = table.Column<int>(type: "int", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -101,27 +127,27 @@ namespace DersProgramiMVC.Migrations
                         principalColumn: "DersID",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_DersProgramlari_Dersler_DersID1",
-                        column: x => x.DersID1,
-                        principalTable: "Dersler",
-                        principalColumn: "DersID");
-                    table.ForeignKey(
                         name: "FK_DersProgramlari_Ogretmenler_OgretmenID",
                         column: x => x.OgretmenID,
                         principalTable: "Ogretmenler",
                         principalColumn: "OgretmenID",
-                        onDelete: ReferentialAction.Restrict);
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_DersProgramlari_Ogretmenler_OgretmenID1",
+                        column: x => x.OgretmenID1,
+                        principalTable: "Ogretmenler",
+                        principalColumn: "OgretmenID");
                     table.ForeignKey(
                         name: "FK_DersProgramlari_Siniflar_SinifID",
                         column: x => x.SinifID,
                         principalTable: "Siniflar",
                         principalColumn: "SinifID",
-                        onDelete: ReferentialAction.Restrict);
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateIndex(
-                name: "IX_DersOgretmen_OgretmenID",
-                table: "DersOgretmen",
+                name: "IX_DersOgretmenler_OgretmenID",
+                table: "DersOgretmenler",
                 column: "OgretmenID");
 
             migrationBuilder.CreateIndex(
@@ -130,38 +156,46 @@ namespace DersProgramiMVC.Migrations
                 column: "DersID");
 
             migrationBuilder.CreateIndex(
-                name: "IX_DersProgramlari_DersID1",
-                table: "DersProgramlari",
-                column: "DersID1");
-
-            migrationBuilder.CreateIndex(
                 name: "IX_DersProgramlari_OgretmenID",
                 table: "DersProgramlari",
                 column: "OgretmenID");
 
             migrationBuilder.CreateIndex(
+                name: "IX_DersProgramlari_OgretmenID1",
+                table: "DersProgramlari",
+                column: "OgretmenID1");
+
+            migrationBuilder.CreateIndex(
                 name: "IX_DersProgramlari_SinifID",
                 table: "DersProgramlari",
                 column: "SinifID");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_OgretmenMusaitlikler_OgretmenID",
+                table: "OgretmenMusaitlikler",
+                column: "OgretmenID");
         }
 
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
-                name: "DersOgretmen");
+                name: "DersOgretmenler");
 
             migrationBuilder.DropTable(
                 name: "DersProgramlari");
 
             migrationBuilder.DropTable(
+                name: "OgretmenMusaitlikler");
+
+            migrationBuilder.DropTable(
                 name: "Dersler");
 
             migrationBuilder.DropTable(
-                name: "Ogretmenler");
+                name: "Siniflar");
 
             migrationBuilder.DropTable(
-                name: "Siniflar");
+                name: "Ogretmenler");
         }
     }
 }

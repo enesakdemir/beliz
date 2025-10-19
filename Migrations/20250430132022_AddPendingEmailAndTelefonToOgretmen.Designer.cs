@@ -12,20 +12,47 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace DersProgramiMVC.Migrations
 {
     [DbContext(typeof(DersProgramiContext))]
-    [Migration("20250318132804_InitialCreate")]
-    partial class InitialCreate
+    [Migration("20250430132022_AddPendingEmailAndTelefonToOgretmen")]
+    partial class AddPendingEmailAndTelefonToOgretmen
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "9.0.2")
+                .HasAnnotation("ProductVersion", "8.0.3")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("DersOgretmen", b =>
+            modelBuilder.Entity("DersProgramiMVC.Models.Ders", b =>
+                {
+                    b.Property<int>("DersID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("DersID"));
+
+                    b.Property<string>("Bolum")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("DersAdi")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("HaftalikDersSaati")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Kredi")
+                        .HasColumnType("int");
+
+                    b.HasKey("DersID");
+
+                    b.ToTable("Dersler");
+                });
+
+            modelBuilder.Entity("DersProgramiMVC.Models.DersOgretmen", b =>
                 {
                     b.Property<int>("DersID")
                         .HasColumnType("int");
@@ -37,27 +64,7 @@ namespace DersProgramiMVC.Migrations
 
                     b.HasIndex("OgretmenID");
 
-                    b.ToTable("DersOgretmen");
-                });
-
-            modelBuilder.Entity("DersProgramiMVC.Models.Ders", b =>
-                {
-                    b.Property<int>("DersID")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("DersID"));
-
-                    b.Property<string>("DersAdi")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<int>("Kredi")
-                        .HasColumnType("int");
-
-                    b.HasKey("DersID");
-
-                    b.ToTable("Dersler");
+                    b.ToTable("DersOgretmenler");
                 });
 
             modelBuilder.Entity("DersProgramiMVC.Models.DersProgrami", b =>
@@ -74,15 +81,15 @@ namespace DersProgramiMVC.Migrations
                     b.Property<int>("DersID")
                         .HasColumnType("int");
 
-                    b.Property<int?>("DersID1")
-                        .HasColumnType("int");
-
                     b.Property<string>("Gun")
                         .IsRequired()
                         .HasMaxLength(20)
                         .HasColumnType("nvarchar(20)");
 
                     b.Property<int>("OgretmenID")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("OgretmenID1")
                         .HasColumnType("int");
 
                     b.Property<int>("SinifID")
@@ -95,9 +102,9 @@ namespace DersProgramiMVC.Migrations
 
                     b.HasIndex("DersID");
 
-                    b.HasIndex("DersID1");
-
                     b.HasIndex("OgretmenID");
+
+                    b.HasIndex("OgretmenID1");
 
                     b.HasIndex("SinifID");
 
@@ -120,9 +127,51 @@ namespace DersProgramiMVC.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("PendingEmail")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Telefon")
+                        .HasColumnType("nvarchar(max)");
+
                     b.HasKey("OgretmenID");
 
                     b.ToTable("Ogretmenler");
+                });
+
+            modelBuilder.Entity("DersProgramiMVC.Models.OgretmenMusaitlik", b =>
+                {
+                    b.Property<int>("OgretmenMusaitlikID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("OgretmenMusaitlikID"));
+
+                    b.Property<string>("Aciklama")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<TimeSpan>("BaslangicSaati")
+                        .HasColumnType("time");
+
+                    b.Property<string>("Gun")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("OgretmenID")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("OlusturulmaTarihi")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("OgretmenMusaitlikID");
+
+                    b.HasIndex("OgretmenID");
+
+                    b.ToTable("OgretmenMusaitlikler");
                 });
 
             modelBuilder.Entity("DersProgramiMVC.Models.Sinif", b =>
@@ -145,43 +194,47 @@ namespace DersProgramiMVC.Migrations
                     b.ToTable("Siniflar");
                 });
 
-            modelBuilder.Entity("DersOgretmen", b =>
+            modelBuilder.Entity("DersProgramiMVC.Models.DersOgretmen", b =>
                 {
-                    b.HasOne("DersProgramiMVC.Models.Ders", null)
-                        .WithMany()
+                    b.HasOne("DersProgramiMVC.Models.Ders", "Ders")
+                        .WithMany("DersOgretmenler")
                         .HasForeignKey("DersID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("DersProgramiMVC.Models.Ogretmen", null)
-                        .WithMany()
+                    b.HasOne("DersProgramiMVC.Models.Ogretmen", "Ogretmen")
+                        .WithMany("DersOgretmenler")
                         .HasForeignKey("OgretmenID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Ders");
+
+                    b.Navigation("Ogretmen");
                 });
 
             modelBuilder.Entity("DersProgramiMVC.Models.DersProgrami", b =>
                 {
                     b.HasOne("DersProgramiMVC.Models.Ders", "Ders")
-                        .WithMany()
+                        .WithMany("DersProgramlari")
                         .HasForeignKey("DersID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("DersProgramiMVC.Models.Ders", null)
-                        .WithMany("DersProgramlari")
-                        .HasForeignKey("DersID1");
-
                     b.HasOne("DersProgramiMVC.Models.Ogretmen", "Ogretmen")
                         .WithMany()
                         .HasForeignKey("OgretmenID")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.HasOne("DersProgramiMVC.Models.Ogretmen", null)
+                        .WithMany("DersProgramlari")
+                        .HasForeignKey("OgretmenID1");
 
                     b.HasOne("DersProgramiMVC.Models.Sinif", "Sinif")
                         .WithMany("DersProgramlari")
                         .HasForeignKey("SinifID")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("Ders");
@@ -191,9 +244,31 @@ namespace DersProgramiMVC.Migrations
                     b.Navigation("Sinif");
                 });
 
+            modelBuilder.Entity("DersProgramiMVC.Models.OgretmenMusaitlik", b =>
+                {
+                    b.HasOne("DersProgramiMVC.Models.Ogretmen", "Ogretmen")
+                        .WithMany("Musaitlikler")
+                        .HasForeignKey("OgretmenID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Ogretmen");
+                });
+
             modelBuilder.Entity("DersProgramiMVC.Models.Ders", b =>
                 {
+                    b.Navigation("DersOgretmenler");
+
                     b.Navigation("DersProgramlari");
+                });
+
+            modelBuilder.Entity("DersProgramiMVC.Models.Ogretmen", b =>
+                {
+                    b.Navigation("DersOgretmenler");
+
+                    b.Navigation("DersProgramlari");
+
+                    b.Navigation("Musaitlikler");
                 });
 
             modelBuilder.Entity("DersProgramiMVC.Models.Sinif", b =>

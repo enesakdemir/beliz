@@ -1,127 +1,362 @@
-@model List<DersProgramiMVC.Models.DersProgrami>
+@model IEnumerable<DersProgramiMVC.Models.DersProgrami>
+@using Microsoft.AspNetCore.Identity // Identity sınıflarına erişim için
+@inject SignInManager<ApplicationUser> SignInManager // Kullanıcının giriş durumunu kontrol etmek için
+@inject UserManager<ApplicationUser> UserManager
 
-@{
-    ViewData["Title"] = "Ders Programı";
-}
-
-<h2>📅 Ders Programı</h2>
-
-<div class="row">
-    <div class="col-md-6">
-        <label for="sinifSec">Sınıf:</label>
-        <select id="sinifSec" class="form-control">
-    <option value="">Seçiniz</option>
-    @if (ViewBag.Siniflar != null)
-    {
-        foreach (var sinif in ViewBag.Siniflar)
-        {
-            @Html.Raw($"<option value='{sinif.SinifID}' {(ViewBag.SeciliSinif == sinif.SinifID ? "selected" : "")}>{sinif.SinifAdi}</option>")
-        }
-    }
-</select>
-
+<div class="container-fluid">
+    <!-- Page Heading -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="h3 mb-0 text-gray-800">
+                <i class='bx bx-calendar me-2'></i>Ders Programı
+            </h1>
+            <p class="text-muted mb-0">Sınıflara göre haftalık ders programı.</p>
+        </div>
     </div>
 
-    <div class="col-md-6 mt-4 d-flex flex-wrap justify-content-end gap-2">
-        @using (Html.BeginForm("OtomatikDersDagit", "DersProgrami", FormMethod.Post))
-        {
-            <input type="hidden" name="sinifId" value="@ViewBag.SeciliSinif" />
-            <button type="submit" class="btn btn-primary">📌 Otomatik Ders Dağıt</button>
-        }
+    <!-- Geri Bildirim Mesajları -->
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class='bx bx-check-circle me-2'></i>@TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class='bx bx-error-circle me-2'></i>@TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+    @if (TempData["Warning"] != null)
+    {
+        <div class="alert alert-warning alert-dismissible fade show" role="alert">
+            <i class='bx bx-error me-2'></i>@TempData["Warning"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
 
-        <a href="@Url.Action("Create", "DersProgrami")" class="btn btn-success">➕ Manuel Ders Ekle</a>
-
-        @if (ViewBag.SeciliSinif != null)
-        {
-            <div class="btn-group">
-                <button type="button" class="btn btn-warning dropdown-toggle" data-bs-toggle="dropdown">
-                    ⚙️ İşlemler
-                </button>
-                <ul class="dropdown-menu">
-                    <li>
-                        @if (Model.Any())
+    <!-- Content -->
+    <div class="card">
+        <div class="card-body">
+            <!-- Sınıf Seçimi -->
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <label class="form-label">Sınıf Seçimi</label>
+                    <select class="form-select" id="sinifSelect" name="sinifID">
+                        <option value="">Sınıf Seçiniz</option>
+                        @foreach (var sinif in ViewBag.Siniflar)
                         {
-                            <a class="dropdown-item" href="@Url.Action("Edit", "DersProgrami", new { id = Model.FirstOrDefault()?.DersProgramiID })">
-                                📝 Dersleri Düzenle
+                            if (ViewBag.SeciliSinif == sinif.SinifID)
+                            {
+                                <option value="@sinif.SinifID" selected>@sinif.SinifAdi</option>
+                            }
+                            else
+                            {
+                                <option value="@sinif.SinifID">@sinif.SinifAdi</option>
+                            }
+                        }
+                    </select>
+                </div>
+                @if (User.IsInRole("Admin") || User.IsInRole("Teacher"))
+                {
+                    <div class="col-md-6 d-flex align-items-end gap-2">
+                        @if (ViewBag.SeciliSinif != null)
+                        {
+                            <!-- Otomatik Dağıt Formu -->
+                            <form method="post" action="@Url.Action("OtomatikDersDagit", "DersProgrami")" 
+                                  onsubmit="return confirm('Otomatik dağıtım mevcut programı silecektir. Devam etmek istiyor musunuz?');">
+                                <input type="hidden" name="sinifID" value="@ViewBag.SeciliSinif" />
+                                <button type="submit" class="btn btn-success" id="otomatikDagitBtn">
+                                    <i class='bx bx-shuffle'></i>Otomatik Dağıt
+                                </button>
+                            </form>
+
+                            <!-- PDF İndir Butonu -->
+                            <a href="@Url.Action("IndirilecekProgramPDF", "DersProgrami", new { sinifID = ViewBag.SeciliSinif })" 
+                               class="btn btn-primary" target="_blank">
+                                <i class='bx bx-download'></i>PDF İndir
                             </a>
+
+                            <!-- Tüm Dersleri Sil Formu -->
+                            <form method="post" action="@Url.Action("TumDersleriSil", "DersProgrami")" 
+                                  onsubmit="return confirm('Seçili sınıfa ait TÜM dersleri silmek istediğinizden emin misiniz? Bu işlem geri alınamaz!');">
+                                 @Html.AntiForgeryToken()
+                                <input type="hidden" name="sinifID" value="@ViewBag.SeciliSinif" />
+                                <button type="submit" class="btn btn-danger">
+                                    <i class='bx bx-trash'></i>Tüm Dersleri Sil
+                                </button>
+                            </form>
                         }
-                        else
-                        {
-                            <a class="dropdown-item disabled" href="#">📝 Dersleri Düzenle (Pasif)</a>
-                        }
-                    </li>
-                    <li>
-                        <a class="dropdown-item text-danger" href="@Url.Action("Delete", "DersProgrami", new { sinifID = ViewBag.SeciliSinif })"
-                           onclick="return confirm('Tüm dersleri silmek istediğine emin misin? Bu işlem geri alınamaz!');">
-                            🗑️ Tüm Dersleri Sil
-                        </a>
-                    </li>
-                </ul>
+                    </div>
+                }
             </div>
-        }
+
+            @if (ViewBag.SeciliSinif != null)
+            {
+                <!-- Haftalık Program Tablosu -->
+                <div class="table-responsive">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th style="width: 100px">Saat</th>
+                                @foreach (var gun in ViewBag.Gunler)
+                                {
+                                    <th class="text-center">@gun</th>
+                                }
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var saat in new[] { "08:30", "09:30", "10:30", "11:30", "12:30", "13:30", "14:30" })
+                            {
+                                <tr>
+                                    <td class="text-center fw-medium">@saat</td>
+                                    @foreach (var gun in ViewBag.Gunler)
+                                    {
+                                        var ders = Model.FirstOrDefault(d => d.Gun == gun && TimeSpan.Parse(saat) == d.BaslangicSaati);
+                                        if (ders != null)
+                                        {
+                                            <td class="text-center position-relative">
+                                                <div class="d-flex flex-column">
+                                                    <span class="fw-medium text-primary">@(ders.Ders?.DersAdi ?? "Belirtilmemiş")</span>
+                                                    <small class="text-muted">@(ders.Ogretmen?.AdSoyad ?? "Belirtilmemiş")</small>
+                                                </div>
+                                                @if (User.IsInRole("Admin") || User.IsInRole("Teacher"))
+                                                {
+                                                    <form method="post" action="@Url.Action("Delete", "DersProgrami", new { id = ders.DersProgramiID })" 
+                                                          style="position: absolute; top: 5px; right: 5px;"
+                                                          onsubmit="return confirm('Bu dersi silmek istediğinizden emin misiniz?');">
+                                                          @Html.AntiForgeryToken()
+                                                        <button type="submit" class="btn btn-sm btn-link text-danger p-0">
+                                                            <i class='bx bx-x'></i>
+                                                        </button>
+                                                    </form>
+                                                }
+                                            </td>
+                                        }
+                                        else
+                                        {
+                                            <td class="text-center text-muted">-</td>
+                                        }
+                                    }
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+                @if (User.IsInRole("Admin") || User.IsInRole("Teacher"))
+                {
+                    <!-- Ders Ekleme -->
+                    <div class="card mt-4">
+                        <div class="card-header">
+                            <h5 class="card-title mb-0">
+                                <i class='bx bx-plus-circle me-2'></i>Ders Ekle
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <form method="post" action="@Url.Action("Create", "DersProgrami")" class="row g-3" id="dersEkleForm">
+                                @Html.AntiForgeryToken()
+                                @Html.ValidationSummary(false, "", new { @class = "text-danger" })
+                                <input type="hidden" name="SinifID" value="@ViewBag.SeciliSinif" />
+                                
+                                <div class="col-md-4">
+                                    <label class="form-label">Ders</label>
+                                    <select class="form-select" name="DersID" id="dersSelect" required>
+                                        <option value="">Ders Seçin</option>
+                                        @foreach (var ders in ViewBag.Dersler)
+                                        {
+                                            <option value="@ders.DersID">@ders.DersAdi</option>
+                                        }
+                                    </select>
+                                </div>
+                                
+                                <div class="col-md-4">
+                                    <label class="form-label">Öğretmen</label>
+                                    <select class="form-select" name="OgretmenID" id="ogretmenSelect" required>
+                                        <option value="">Önce Ders Seçin</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="col-md-4">
+                                    <label class="form-label">Gün</label>
+                                    <select class="form-select" name="Gun" required>
+                                        <option value="">Gün Seçin</option>
+                                        @foreach (var gun in ViewBag.Gunler)
+                                        {
+                                            <option value="@gun">@gun</option>
+                                        }
+                                    </select>
+                                </div>
+                                
+                                <div class="col-md-4">
+                                    <label class="form-label">Başlangıç Saati</label>
+                                    <select class="form-select" name="BaslangicSaati" required>
+                                        <option value="">Saat Seçin</option>
+                                        @foreach (var saat in new[] { "08:30", "09:30", "10:30", "11:30", "12:30", "13:30", "14:30" })
+                                        {
+                                            <option value="@saat">@saat</option>
+                                        }
+                                    </select>
+                                </div>
+                                
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-primary" id="dersEkleBtn">
+                                        <i class='bx bx-plus'></i>Ders Ekle
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="alert alert-info">
+                    <i class='bx bx-info-circle me-2'></i>
+                    Lütfen bir sınıf seçin.
+                </div>
+            }
+        </div>
     </div>
 </div>
 
-<table class="table mt-3">
-    <thead>
-        <tr>
-            <th>Saat</th>
-            <th>Pazartesi</th>
-            <th>Salı</th>
-            <th>Çarşamba</th>
-            <th>Perşembe</th>
-            <th>Cuma</th>
-        </tr>
-    </thead>
-    <tbody>
-        @{
-            var saatler = new List<TimeSpan>
-            {
-                new TimeSpan(8, 30, 0),
-                new TimeSpan(9, 30, 0),
-                new TimeSpan(10, 30, 0),
-                new TimeSpan(11, 30, 0),
-                new TimeSpan(12, 30, 0),
-                new TimeSpan(13, 30, 0),
-                new TimeSpan(14, 30, 0),
-                new TimeSpan(15, 30, 0)
-            };
-
-            foreach (var saat in saatler)
-            {
-                <tr>
-                    <td>@($"{saat:hh\\:mm} - {(saat + new TimeSpan(0, 40, 0)):hh\\:mm}")</td>
-                    @for (int j = 0; j < 5; j++)
-                    {
-                        var gun = ViewBag.Gunler[j].ToString();
-                        var ders = Model.FirstOrDefault(d =>
-                            d.BaslangicSaati == saat && d.Gun == gun);
-
-                        <td>
-                            @(ders != null && ders.Ders != null
-                                ? $"{ders.Ders.DersAdi} - {(ders.Ogretmen != null ? ders.Ogretmen.AdSoyad : "Öğretmen Atanmamış")}"
-                                : "-")
-                        </td>
-                    }
-                </tr>
-            }
-        }
-    </tbody>
-</table>
+<!-- Yükleniyor Göstergesi -->
+<div class="position-fixed top-0 start-0 w-100 h-100 d-none" id="loadingOverlay" style="background-color: rgba(0, 0, 0, 0.5); z-index: 9999;">
+    <div class="position-absolute top-50 start-50 translate-middle text-white text-center">
+        <div class="spinner-border" role="status">
+            <span class="visually-hidden">Yükleniyor...</span>
+        </div>
+        <div class="mt-2">Yükleniyor...</div>
+    </div>
+</div>
 
 @section Scripts {
     <script>
-        document.addEventListener("DOMContentLoaded", function () {
-            const sinifSec = document.getElementById("sinifSec");
+        $(document).ready(function() {
+            // Sınıf değiştiğinde sayfayı yenile
+            $('#sinifSelect').change(function() {
+                window.location.href = '@Url.Action("Index", "DersProgrami")?sinifID=' + $(this).val();
+            });
 
-            if (localStorage.getItem("selectedSinif")) {
-                sinifSec.value = localStorage.getItem("selectedSinif");
+            // Ders seçildiğinde öğretmenleri getir
+            $('#dersSelect').change(function() {
+                var dersID = $(this).val();
+                var ogretmenSelect = $('#ogretmenSelect'); // Öğretmen select'i değişkene al
+                ogretmenSelect.empty().append($('<option></option>').val('').text('Yükleniyor...')); // Temizle ve yükleniyor göster
+
+                if (dersID) {
+                    $('#loadingOverlay').removeClass('d-none'); 
+                    $.getJSON('@Url.Action("GetOgretmenlerByDers", "DersProgrami")', { dersId: dersID }, function(data) { // dersId olarak değiştirildi
+                        ogretmenSelect.empty(); // Tekrar temizle
+                        if (data && data.length > 0) { 
+                             ogretmenSelect.append($('<option></option>').val('').text('Öğretmen Seçin'));
+                             $.each(data, function(index, item) {
+                                 ogretmenSelect.append($('<option></option>').val(item.ogretmenID).text(item.adSoyad));
+                             });
+                             // --- Kullanıcının isteği: Eğer sadece 1 öğretmen varsa onu seçili yap ve belki kilitle? --- 
+                             // Şimdilik sadece seçili yapalım:
+                             if(data.length === 1){
+                                 ogretmenSelect.val(data[0].ogretmenID); 
+                             }
+                             // --- Bitti: Öğretmen seçimi --- 
+                        } else {
+                            ogretmenSelect.append($('<option></option>').val('').text('Bu derse atanmış öğretmen yok'));
+                        }
+                        $('#loadingOverlay').addClass('d-none'); 
+                    }).fail(function(jqXHR, textStatus, errorThrown) {
+                        console.error("GetOgretmenlerByDers hatası:", textStatus, errorThrown, jqXHR.responseText);
+                        ogretmenSelect.empty().append($('<option></option>').val('').text('Hata oluştu'));
+                        alert('Öğretmenler yüklenirken bir hata oluştu. Konsolu kontrol edin.');
+                        $('#loadingOverlay').addClass('d-none'); 
+                    });
+                } else {
+                    ogretmenSelect.empty().append($('<option></option>').val('').text('Önce Ders Seçin'));
+                }
+            });
+
+            // Ders Ekleme Formu AJAX Gönderimi
+            $('#dersEkleForm').submit(function(event) {
+                // Olay dinleyicisinin tetiklendiğini logla
+                console.log("Ders Ekle Formu submit edildi."); 
+
+                event.preventDefault(); // Formun normal submit olmasını engelle
+                $('#loadingOverlay').removeClass('d-none'); 
+
+                var form = $(this);
+                var url = '@Url.Action("CreateJson", "DersProgrami")'; 
+                var formData = form.serialize(); // Form verilerini al (token dahil)
+                
+                // --- GÖNDERİLEN VERİYİ KONSOLA YAZDIR --- 
+                console.log("Gönderilen Form Verisi:", formData);
+                // ----------------------------------------
+                
+                // $.post metodunu düzelt:
+                $.post(url, formData)
+                    .done(function(response) {
+                        if (response.success) {
+                            // Başarılı: Tabloyu güncelle
+                            updateScheduleTable(response.dersProgrami);
+                            // Formu temizle (opsiyonel)
+                            form.trigger('reset');
+                            $('#ogretmenSelect').empty().append($('<option></option>').val('').text('Önce Ders Seçin'));
+                            // Başarı mesajı göster (opsiyonel, TempData yerine)
+                            alert(response.message); 
+                        } else {
+                            // Başarısız: Hata mesajını göster
+                            alert('Hata: ' + response.message);
+                        }
+                    })
+                    .fail(function(jqXHR, textStatus, errorThrown) {
+                        console.error("Ders ekleme hatası:", textStatus, errorThrown, jqXHR.responseText);
+                        alert('Ders eklenirken sunucu tarafında bir hata oluştu. Konsolu kontrol edin.');
+                    })
+                    .always(function() {
+                        $('#loadingOverlay').addClass('d-none'); // Yükleniyor göstergesini her zaman gizle
+                    });
+            });
+
+            // Yardımcı fonksiyon: Ders programı tablosunu güncelle
+            function updateScheduleTable(dersProgrami) {
+                // Tablodaki doğru satırı (<tr>) bul (saate göre)
+                var targetRow = $('table tbody tr').filter(function() {
+                    return $(this).find('td:first').text() === dersProgrami.baslangicSaati;
+                });
+
+                if (targetRow.length > 0) {
+                    // Doğru hücreyi (<td>) bul (güne göre)
+                    var gunler = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma']; // Başlık sırasıyla eşleşmeli
+                    var gunIndex = gunler.indexOf(dersProgrami.gun);
+                    var targetCell = targetRow.find('td').eq(gunIndex + 1); // +1 çünkü ilk hücre saat
+
+                    if (targetCell.length > 0) {
+                        // Hücre içeriğini güncelle (Önceki X butonunu korumak zor)
+                        // Şimdilik basitçe içeriği değiştiriyoruz, silme butonu eklemiyoruz.
+                        targetCell.removeClass('text-muted').addClass('text-center position-relative'); // Stil güncelle
+                        targetCell.html(
+                            '<div class="d-flex flex-column">' +
+                            '<span class="fw-medium text-primary">' + dersProgrami.dersAdi + '</span>' +
+                            '<small class="text-muted">' + dersProgrami.ogretmenAdi + '</small>' +
+                            '</div>' 
+                            // TODO: Silme butonu formu buraya dinamik olarak eklenebilir, ancak karmaşıktır.
+                        );
+                    }
+                }
             }
 
-            sinifSec.addEventListener("change", function () {
-                localStorage.setItem("selectedSinif", this.value);
-                window.location.href = "@Url.Action("Index", "DersProgrami")?sinifID=" + this.value;
+            // Mevcut Otomatik Dağıt ve Ders Ekle butonları için yükleniyor göstergesi (Bunlar AJAX olmadığı için form submit'i öncesi tetiklenmeli)
+            $('form[action*="OtomatikDersDagit"]').submit(function(){
+                $('#loadingOverlay').removeClass('d-none');
             });
+             $('form[action*="TumDersleriSil"]').submit(function(){
+                $('#loadingOverlay').removeClass('d-none');
+            });
+            // Ders tablosundaki silme formları için
+             $('table form[action*="Delete"]').submit(function(){
+                $('#loadingOverlay').removeClass('d-none');
+            });
+
         });
     </script>
 }

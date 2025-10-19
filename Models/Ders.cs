@@ -16,7 +16,12 @@ namespace DersProgramiMVC.Models
         [Required(ErrorMessage = "Bölüm bilgisi gereklidir.")]
         public string Bolum { get; set; } = "Genel";
 
-        public ICollection<Ogretmen> Ogretmenler { get; set; } = new List<Ogretmen>();
+        [Required(ErrorMessage = "Haftalık ders saati zorunludur.")]
+        [Display(Name = "Haftalık Ders Saati")]
+        [Range(1, 10, ErrorMessage = "Haftalık ders saati 1 ile 10 arasında olmalıdır.")]
+        public int HaftalikDersSaati { get; set; }
+
+        public ICollection<DersOgretmen> DersOgretmenler { get; set; } = new List<DersOgretmen>();
 
         public ICollection<DersProgrami> DersProgramlari { get; set; } = new List<DersProgrami>();
     }

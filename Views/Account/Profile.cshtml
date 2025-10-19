@@ -1,0 +1,91 @@
+@model DersProgramiMVC.Models.ViewModels.EditProfileViewModel
+
+@{
+    ViewData["Title"] = "Profil Düzenle";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <div class="card">
+                <div class="card-header">
+                    <h4>@ViewData["Title"]</h4>
+                </div>
+                <div class="card-body">
+                    @if (TempData["StatusMessage"] != null)
+                    {
+                        <div class="alert alert-success">
+                            @TempData["StatusMessage"]
+                        </div>
+                    }
+
+                    <form method="post" enctype="multipart/form-data">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-4 text-center">
+                                <img id="profilePicturePreview" src="@(!string.IsNullOrEmpty(Model.CurrentProfilePicture) ? Url.Content(Model.CurrentProfilePicture) : "/images/default-profile.png")" alt="Profil Resmi" class="img-thumbnail rounded-circle mb-3" style="width: 150px; height: 150px; object-fit: cover;">
+                                <div class="form-group">
+                                    <label asp-for="ProfilePicture" class="control-label"></label>
+                                    <input asp-for="ProfilePicture" type="file" class="form-control-file" id="profilePictureInput">
+                                    <span asp-validation-for="ProfilePicture" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                                <input type="hidden" asp-for="CurrentProfilePicture" />
+                                <div class="form-group">
+                                    <label asp-for="Name" class="control-label"></label>
+                                    <input asp-for="Name" class="form-control" />
+                                    <span asp-validation-for="Name" class="text-danger"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label asp-for="Email" class="control-label"></label>
+                                    <input asp-for="Email" class="form-control" />
+                                    <span asp-validation-for="Email" class="text-danger"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label asp-for="Department" class="control-label"></label>
+                                    <input asp-for="Department" class="form-control" />
+                                    <span asp-validation-for="Department" class="text-danger"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label asp-for="StudentNumber" class="control-label"></label>
+                                    <input asp-for="StudentNumber" class="form-control" />
+                                    <span asp-validation-for="StudentNumber" class="text-danger"></span>
+                                </div>
+
+                                <hr />
+                                <h5>Şifre Değiştir</h5>
+                                <div class="form-group">
+                                    <label asp-for="CurrentPassword" class="control-label"></label>
+                                    <input asp-for="CurrentPassword" class="form-control" />
+                                    <span asp-validation-for="CurrentPassword" class="text-danger"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label asp-for="NewPassword" class="control-label"></label>
+                                    <input asp-for="NewPassword" class="form-control" />
+                                    <span asp-validation-for="NewPassword" class="text-danger"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label asp-for="ConfirmPassword" class="control-label"></label>
+                                    <input asp-for="ConfirmPassword" class="form-control" />
+                                    <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                                </div>
+
+                                <div class="form-group mt-3">
+                                    <button type="submit" class="btn btn-primary">Kaydet</button>
+                                    <a asp-action="Index" asp-controller="Home" class="btn btn-secondary">İptal</a>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+} 

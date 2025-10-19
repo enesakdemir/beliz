@@ -1,64 +1,282 @@
 ﻿@{
-    ViewData["Title"] = "Okul Ders Programı";
+    ViewData["Title"] = "Ana Sayfa";
 }
 
-<div class="container mt-5">
-    <h1 class="text-center">Okul Ders Programı Yönetim Sistemi</h1>
-    <p class="text-center">Öğretmen ve öğrenci çakışmalarını önleyen otomatik ders programı oluşturma sistemi</p>
+<div class="container-fluid">
+    <!-- Page Heading -->
+    <div class="d-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0 text-gray-800">Dashboard</h1>
+    </div>
 
-    <div class="row justify-content-center">
-        <div class="col-md-4">
-            <div class="card text-center shadow-sm h-100">
+    <!-- Content Row -->
+    <div class="row">
+        <!-- Toplam Öğretmen Card -->
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-primary h-100">
                 <div class="card-body">
-                    <h5 class="card-title"><i class="fas fa-calendar-alt"></i> Ders Programı</h5>
-                    <p class="card-text">Ders programlarını görüntüleyin, düzenleyin veya otomatik oluşturun</p>
-                    <a href="/DersProgrami" class="btn btn-primary">Git</a>
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                Toplam Öğretmen</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">@ViewBag.OgretmenSayisi</div>
+                        </div>
+                        <div class="col-auto">
+                            <div class="icon-circle bg-primary text-white">
+                                <i class="bx bx-user"></i>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
 
-        <div class="col-md-4">
-            <div class="card text-center shadow-sm h-100">
+        <!-- Toplam Sınıf Card -->
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-success h-100">
                 <div class="card-body">
-                    <h5 class="card-title"><i class="fas fa-chalkboard-teacher"></i> Öğretmenler</h5>
-                    <p class="card-text">Öğretmen bilgilerini ve uygunluk saatlerini yönetin</p>
-                    <a href="/Ogretmen" class="btn btn-success">Git</a>
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                                Toplam Sınıf</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">@ViewBag.SinifSayisi</div>
+                        </div>
+                        <div class="col-auto">
+                            <div class="icon-circle bg-success text-white">
+                                <i class="bx bx-building"></i>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
 
-        <div class="col-md-4">
-            <div class="card text-center shadow-sm h-100">
+        <!-- Toplam Ders Card -->
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-info h-100">
                 <div class="card-body">
-                    <h5 class="card-title"><i class="fas fa-book"></i> Dersler</h5>
-                    <p class="card-text">Ders bilgilerini ve haftalık ders saatlerini yönetin</p>
-                    <a href="/Dersler" class="btn btn-dark">Git</a>
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
+                                Toplam Ders</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">@ViewBag.DersSayisi</div>
+                        </div>
+                        <div class="col-auto">
+                            <div class="icon-circle bg-info text-white">
+                                <i class="bx bx-book"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Haftalık Ders Saati Card -->
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-warning h-100">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                                Haftalık Ders Saati</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">40</div>
+                        </div>
+                        <div class="col-auto">
+                            <div class="icon-circle bg-warning text-white">
+                                <i class="bx bx-time"></i>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <div class="row justify-content-center mt-4">
-        <div class="col-md-4">
-            <div class="card text-center shadow-sm h-100">
+    <!-- Content Row -->
+    <div class="row">
+        <!-- Hızlı Erişim Card -->
+        <div class="col-lg-6 mb-4">
+            <div class="card shadow h-100">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">Hızlı Erişim</h6>
+                </div>
                 <div class="card-body">
-                    <h5 class="card-title"><i class="fas fa-school"></i> Sınıflar</h5>
-                    <p class="card-text">Sınıf bilgilerini ve öğrenci listelerini yönetin</p>
-                    <a href="/Siniflar" class="btn btn-warning">Git</a>
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <a href="@Url.Action("Index", "DersProgrami")" class="text-decoration-none">
+                                <div class="quick-access-card bg-gradient-primary text-white">
+                                    <div class="quick-access-icon">
+                                        <i class="bx bx-calendar"></i>
+                                    </div>
+                                    <div class="quick-access-content">
+                                        <h4>Ders Programı</h4>
+                                        <p class="mb-0">Programı görüntüle ve düzenle</p>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="quick-access-card bg-gradient-success text-white">
+                                <div class="quick-access-icon">
+                                    <i class="bx bx-shuffle"></i>
+                                </div>
+                                <div class="quick-access-content">
+                                    <h4>Otomatik Dağıt</h4>
+                                    <p class="mb-0">Dersleri otomatik dağıt</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
 
-        <div class="col-md-4">
-            <div class="card text-center shadow-sm h-100">
+        <!-- Sistem Özellikleri Card -->
+        <div class="col-lg-6 mb-4">
+            <div class="card shadow h-100">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">Sistem Özellikleri</h6>
+                </div>
                 <div class="card-body">
-                    <h5 class="card-title"><i class="fas fa-cogs"></i> Ayarlar</h5>
-                    <p class="card-text">Sistem ayarlarını ve tercihlerini yapılandırın</p>
-                    <a href="/Ayarlar" class="btn btn-secondary">Git</a>
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-primary font-weight-bold">Otomatik Dağıtım</span>
+                            <span class="text-gray-800">100%</span>
+                        </div>
+                        <div class="progress progress-sm">
+                            <div class="progress-bar bg-primary" role="progressbar" style="width: 100%"></div>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-success font-weight-bold">Çakışma Kontrolü</span>
+                            <span class="text-gray-800">100%</span>
+                        </div>
+                        <div class="progress progress-sm">
+                            <div class="progress-bar bg-success" role="progressbar" style="width: 100%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-info font-weight-bold">Optimizasyon</span>
+                            <span class="text-gray-800">100%</span>
+                        </div>
+                        <div class="progress progress-sm">
+                            <div class="progress-bar bg-info" role="progressbar" style="width: 100%"></div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
-
-    <p class="text-center mt-4">&copy; 2025 - Okul Ders Programı</p>
 </div>
+
+<style>
+    /* Card Styles */
+    .card {
+        border: none;
+        border-radius: 0.35rem;
+        box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15) !important;
+    }
+
+    .card-header {
+        background-color: #f8f9fc;
+        border-bottom: 1px solid #e3e6f0;
+    }
+
+    .border-left-primary {
+        border-left: 0.25rem solid #4e73df !important;
+    }
+
+    .border-left-success {
+        border-left: 0.25rem solid #1cc88a !important;
+    }
+
+    .border-left-info {
+        border-left: 0.25rem solid #36b9cc !important;
+    }
+
+    .border-left-warning {
+        border-left: 0.25rem solid #f6c23e !important;
+    }
+
+    /* Text Colors */
+    .text-gray-800 {
+        color: #5a5c69 !important;
+    }
+
+    .text-xs {
+        font-size: 0.7rem;
+    }
+
+    .font-weight-bold {
+        font-weight: 700 !important;
+    }
+
+    /* Icon Circle */
+    .icon-circle {
+        height: 3rem;
+        width: 3rem;
+        border-radius: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .icon-circle i {
+        font-size: 1.5rem;
+    }
+
+    /* Progress Bars */
+    .progress-sm {
+        height: 0.5rem;
+        border-radius: 0.25rem;
+    }
+
+    /* Quick Access Cards */
+    .quick-access-card {
+        padding: 1.5rem;
+        border-radius: 0.35rem;
+        transition: all 0.3s ease;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .quick-access-card:hover {
+        transform: translateY(-3px);
+    }
+
+    .quick-access-icon {
+        font-size: 2rem;
+        line-height: 1;
+    }
+
+    .quick-access-content h4 {
+        font-size: 1.1rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .quick-access-content p {
+        font-size: 0.875rem;
+        opacity: 0.8;
+    }
+
+    /* Gradients */
+    .bg-gradient-primary {
+        background: linear-gradient(45deg, #4e73df 0%, #224abe 100%);
+    }
+
+    .bg-gradient-success {
+        background: linear-gradient(45deg, #1cc88a 0%, #13855c 100%);
+    }
+
+    /* Responsive Fixes */
+    @@media (max-width: 768px) {
+        .quick-access-card {
+            flex-direction: column;
+            text-align: center;
+            gap: 0.5rem;
+        }
+    }
+</style>

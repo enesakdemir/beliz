@@ -1,34 +1,188 @@
-@model IEnumerable<DersProgramiMVC.Models.Ogretmen>
+@model IEnumerable<DersProgramiMVC.Models.ViewModels.OgretmenViewModel>
+@using Microsoft.AspNetCore.Identity
+@inject UserManager<ApplicationUser> UserManager
 
 @{
-    ViewData["Title"] = "Öğretmen Listesi";
+    ViewData["Title"] = "Öğretmenler";
+    var currentUser = await UserManager.GetUserAsync(User);
 }
 
-<h2 class="text-primary">📚 Öğretmen Listesi</h2>
+<div class="container-fluid">
+    <!-- Başlık ve Yeni Öğretmen Butonu -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="h3 text-gray-800 mb-1">Öğretmenler</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a href="/">Ana Sayfa</a></li>
+                    <li class="breadcrumb-item active">Öğretmenler</li>
+                </ol>
+            </nav>
+        </div>
+        @if (User.IsInRole("Admin"))
+        {
+            <a asp-action="Create" class="btn btn-primary">
+                <i class="bx bx-plus-circle me-2"></i>
+                Yeni Öğretmen
+            </a>
+        }
+    </div>
 
-<table class="table table-bordered table-hover">
-    <thead class="table-dark">
-        <tr>
-            <th>ID</th>
-            <th>Ad Soyad</th>
-            <th>Bölüm</th>
-            <th>İşlemler</th>
-        </tr>
-    </thead>
-    <tbody>
+    <!-- Arama ve Filtreleme -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <div class="input-group">
+                        <span class="input-group-text bg-light border-end-0">
+                            <i class="bx bx-search"></i>
+                        </span>
+                        <input type="text" id="searchInput" class="form-control border-start-0 ps-0" 
+                               placeholder="Öğretmen ara...">
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <select id="bolumFilter" class="form-select">
+                        <option value="">Tüm Bölümler</option>
+                        @{
+                            var bolumler = Model.Select(x => x.Ogretmen.Bolum).Distinct().OrderBy(x => x);
+                            foreach (var bolum in bolumler)
+                            {
+                                <option value="@bolum">@bolum</option>
+                            }
+                        }
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Öğretmen Listesi -->
+    <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
         @foreach (var item in Model)
         {
-            <tr>
-                <td>@item.OgretmenID</td>
-                <td>@item.AdSoyad</td>
-                <td>@item.Bolum</td>
-                <td>
-                    <a class="btn btn-warning btn-sm" href="@Url.Action("Edit", new { id = item.OgretmenID })">Düzenle</a>
-                    <a class="btn btn-danger btn-sm" href="@Url.Action("Delete", new { id = item.OgretmenID })">Sil</a>
-                </td>
-            </tr>
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">@item.Ogretmen.AdSoyad</h5>
+                        <p class="card-text">
+                            <strong>Bölüm:</strong> @item.Ogretmen.Bolum<br />
+                            <strong>E-posta:</strong> @item.Ogretmen.Email
+                        </p>
+                        @if (item.CanEdit)
+                        {
+                            <div class="btn-group">
+                                <a asp-action="Edit" asp-route-id="@item.Ogretmen.OgretmenID" class="btn btn-primary">Düzenle</a>
+                                <a asp-action="DersProgrami" asp-route-id="@item.Ogretmen.OgretmenID" class="btn btn-info">Ders Programı</a>
+                                @if (User.IsInRole("Admin"))
+                                {
+                                    <a asp-action="Delete" asp-route-id="@item.Ogretmen.OgretmenID" class="btn btn-danger">Sil</a>
+                                }
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
         }
-    </tbody>
-</table>
+    </div>
+</div>
 
-<a class="btn btn-success" href="@Url.Action("Create")">➕ Yeni Öğretmen Ekle</a>
+@section Styles {
+    <style>
+        .avatar-lg {
+            width: 48px;
+            height: 48px;
+            font-size: 20px;
+        }
+
+        .hover-shadow {
+            transition: all 0.3s ease;
+        }
+
+        .hover-shadow:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+        }
+
+        .badge {
+            font-weight: 500;
+            padding: 0.5em 1em;
+        }
+
+        .breadcrumb {
+            background: transparent;
+            padding: 0;
+            margin: 0;
+        }
+
+        .btn-group .btn {
+            padding: 0.4rem 0.6rem;
+            border-radius: 0;
+        }
+
+        .btn-group .btn:first-child {
+            border-top-left-radius: 4px;
+            border-bottom-left-radius: 4px;
+        }
+
+        .btn-group .btn:last-child {
+            border-top-right-radius: 4px;
+            border-bottom-right-radius: 4px;
+        }
+
+        .btn-group .btn:hover {
+            z-index: 3;
+        }
+
+        .btn-outline-primary:hover,
+        .btn-outline-info:hover,
+        .btn-outline-warning:hover,
+        .btn-outline-danger:hover {
+            color: white;
+        }
+
+        #searchInput {
+            height: 38px;
+        }
+
+        .input-group-text {
+            background-color: transparent;
+        }
+
+        .card {
+            border: none;
+        }
+
+        .card-body {
+            padding: 1.25rem;
+        }
+    </style>
+}
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            // Arama fonksiyonu
+            $("#searchInput").on("keyup", function() {
+                var value = $(this).val().toLowerCase();
+                $(".ogretmen-card").filter(function() {
+                    $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1);
+                });
+            });
+
+            // Bölüm filtresi
+            $("#bolumFilter").on("change", function() {
+                var selectedBolum = $(this).val();
+                if (selectedBolum) {
+                    $(".ogretmen-card").hide();
+                    $(".ogretmen-card[data-bolum='" + selectedBolum + "']").show();
+                } else {
+                    $(".ogretmen-card").show();
+                }
+            });
+
+            // Tooltip'leri etkinleştir
+            $('[title]').tooltip();
+        });
+    </script>
+}

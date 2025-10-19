@@ -2,10 +2,10 @@
 
 #nullable disable
 
-namespace DersProgramiMVC.Migrations
+namespace DersProgramiMVC.Migrations.ApplicationDb
 {
     /// <inheritdoc />
-    public partial class IliskiTablosuOlustur : Migration
+    public partial class InitialIdentity2 : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)

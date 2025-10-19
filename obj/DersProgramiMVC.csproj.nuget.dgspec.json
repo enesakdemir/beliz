@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\ENES\\Desktop\\DersProgramiMVCccotodağıttım aam olmadı basa donmek ıcın bıraktıgım dosya\\DersProgramiMVC.csproj": {}
+    "C:\\Users\\ENES\\Desktop\\beliz\\DersProgramiMVC.csproj": {}
   },
   "projects": {
-    "C:\\Users\\ENES\\Desktop\\DersProgramiMVCccotodağıttım aam olmadı basa donmek ıcın bıraktıgım dosya\\DersProgramiMVC.csproj": {
+    "C:\\Users\\ENES\\Desktop\\beliz\\DersProgramiMVC.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\ENES\\Desktop\\DersProgramiMVCccotodağıttım aam olmadı basa donmek ıcın bıraktıgım dosya\\DersProgramiMVC.csproj",
+        "projectUniqueName": "C:\\Users\\ENES\\Desktop\\beliz\\DersProgramiMVC.csproj",
         "projectName": "DersProgramiMVC",
-        "projectPath": "C:\\Users\\ENES\\Desktop\\DersProgramiMVCccotodağıttım aam olmadı basa donmek ıcın bıraktıgım dosya\\DersProgramiMVC.csproj",
+        "projectPath": "C:\\Users\\ENES\\Desktop\\beliz\\DersProgramiMVC.csproj",
         "packagesPath": "C:\\Users\\ENES\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\ENES\\Desktop\\DersProgramiMVCccotodağıttım aam olmadı basa donmek ıcın bıraktıgım dosya\\obj\\",
+        "outputPath": "C:\\Users\\ENES\\Desktop\\beliz\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files\\DevExpress 24.2\\Components\\Offline Packages",
@@ -52,6 +52,14 @@
         "net8.0": {
           "targetAlias": "net8.0",
           "dependencies": {
+            "DinkToPdf": {
+              "target": "Package",
+              "version": "[1.0.8, )"
+            },
+            "Microsoft.AspNetCore.Identity.EntityFrameworkCore": {
+              "target": "Package",
+              "version": "[8.0.3, )"
+            },
             "Microsoft.EntityFrameworkCore.Design": {
               "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
               "suppressParent": "All",
@@ -75,6 +83,10 @@
             "Microsoft.jQuery.Unobtrusive.Validation": {
               "target": "Package",
               "version": "[4.0.0, )"
+            },
+            "iTextSharp.LGPLv2.Core": {
+              "target": "Package",
+              "version": "[3.4.18, )"
             }
           },
           "imports": [

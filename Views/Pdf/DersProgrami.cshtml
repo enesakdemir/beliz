@@ -1,0 +1,91 @@
+@model IEnumerable<DersProgramiMVC.Models.DersProgrami>
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Ders Programı</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        table { 
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td { 
+            border: 1px solid #000;
+            padding: 8px;
+            text-align: center;
+            font-size: 12px;
+        }
+        th { 
+            background-color: #f2f2f2;
+        }
+        h1 { 
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+        .ders-bilgi {
+            margin: 0;
+            padding: 0;
+        }
+        .ders-adi {
+            font-weight: bold;
+            margin-bottom: 3px;
+        }
+        .ogretmen-adi {
+            font-size: 11px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <h1>@ViewBag.SinifAdi Sınıfı Ders Programı</h1>
+    
+    <table>
+        <tr>
+            <th>Saat</th>
+            @foreach (var gun in ViewBag.Gunler)
+            {
+                <th>@gun</th>
+            }
+        </tr>
+
+        @foreach (var saat in ViewBag.Saatler)
+        {
+            <tr>
+                <td>@saat</td>
+                @foreach (var gun in ViewBag.Gunler)
+                {
+                    <td>
+                        @{
+                            var ders = Model.FirstOrDefault(d => 
+                                d.Gun == gun && 
+                                d.BaslangicSaati.ToString(@"hh\:mm") == saat);
+                        }
+                        @if (ders != null)
+                        {
+                            <div class="ders-bilgi">
+                                <div class="ders-adi">@ders.Ders?.DersAdi</div>
+                                <div class="ogretmen-adi">@ders.Ogretmen?.AdSoyad</div>
+                            </div>
+                        }
+                        else
+                        {
+                            <span>-</span>
+                        }
+                    </td>
+                }
+            </tr>
+        }
+    </table>
+</body>
+</html> 

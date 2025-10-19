@@ -25,7 +25,8 @@ namespace DersProgramiMVC
         public async Task<ActionResult<IEnumerable<Ders>>> GetDersler()
         {
             return await _context.Dersler
-                .Include(d => d.Ogretmenler) // Many-to-Many ilişkiyi çekiyoruz
+                .Include(d => d.DersOgretmenler)
+                    .ThenInclude(item => item.Ogretmen)
                 .ToListAsync();
         }
 
@@ -34,7 +35,8 @@ namespace DersProgramiMVC
         public async Task<ActionResult<Ders>> GetDers(int id)
         {
             var ders = await _context.Dersler
-                .Include(d => d.Ogretmenler) // Many-to-Many ilişkiyi çekiyoruz
+                .Include(d => d.DersOgretmenler)
+                    .ThenInclude(item => item.Ogretmen)
                 .FirstOrDefaultAsync(d => d.DersID == id);
 
             if (ders == null)
@@ -55,7 +57,7 @@ namespace DersProgramiMVC
             }
 
             var mevcutDers = await _context.Dersler
-                .Include(d => d.Ogretmenler)
+                .Include(d => d.DersOgretmenler)
                 .FirstOrDefaultAsync(d => d.DersID == id);
 
             if (mevcutDers == null)
@@ -65,19 +67,27 @@ namespace DersProgramiMVC
 
             mevcutDers.DersAdi = ders.DersAdi;
             mevcutDers.Kredi = ders.Kredi;
+            mevcutDers.Bolum = ders.Bolum;
 
-            // Öğretmenler listesini güncelle
-            mevcutDers.Ogretmenler.Clear();
+            // Mevcut öğretmen ilişkilerini kaldır
+            _context.DersOgretmenler.RemoveRange(mevcutDers.DersOgretmenler);
+
+            // Yeni öğretmen ilişkilerini ekle
             foreach (var ogretmenID in ogretmenIDs)
             {
                 var ogretmen = await _context.Ogretmenler.FindAsync(ogretmenID);
                 if (ogretmen != null)
                 {
-                    mevcutDers.Ogretmenler.Add(ogretmen);
+                    var dersOgretmen = new DersOgretmen
+                    {
+                        DersID = id,
+                        OgretmenID = ogretmenID,
+                        Ders = mevcutDers,
+                        Ogretmen = ogretmen
+                    };
+                    _context.DersOgretmenler.Add(dersOgretmen);
                 }
             }
-
-            _context.Entry(mevcutDers).State = EntityState.Modified;
 
             try
             {
@@ -102,17 +112,26 @@ namespace DersProgramiMVC
         [HttpPost]
         public async Task<ActionResult<Ders>> PostDers([FromBody] Ders ders, [FromQuery] List<int> ogretmenIDs)
         {
-            // Öğretmenleri ilişkilendir
+            _context.Dersler.Add(ders);
+            await _context.SaveChangesAsync();
+
+            // Öğretmen ilişkilerini ekle
             foreach (var ogretmenID in ogretmenIDs)
             {
                 var ogretmen = await _context.Ogretmenler.FindAsync(ogretmenID);
                 if (ogretmen != null)
                 {
-                    ders.Ogretmenler.Add(ogretmen);
+                    var dersOgretmen = new DersOgretmen
+                    {
+                        DersID = ders.DersID,
+                        OgretmenID = ogretmenID,
+                        Ders = ders,
+                        Ogretmen = ogretmen
+                    };
+                    _context.DersOgretmenler.Add(dersOgretmen);
                 }
             }
 
-            _context.Dersler.Add(ders);
             await _context.SaveChangesAsync();
 
             return CreatedAtAction("GetDers", new { id = ders.DersID }, ders);
@@ -139,16 +158,25 @@ namespace DersProgramiMVC
         {
             if (ModelState.IsValid)
             {
+                _context.Dersler.Add(ders);
+                await _context.SaveChangesAsync();
+
                 foreach (var ogretmenID in ogretmenIDs)
                 {
                     var ogretmen = await _context.Ogretmenler.FindAsync(ogretmenID);
                     if (ogretmen != null)
                     {
-                        ders.Ogretmenler.Add(ogretmen);
+                        var dersOgretmen = new DersOgretmen
+                        {
+                            DersID = ders.DersID,
+                            OgretmenID = ogretmenID,
+                            Ders = ders,
+                            Ogretmen = ogretmen
+                        };
+                        _context.DersOgretmenler.Add(dersOgretmen);
                     }
                 }
 
-                _context.Dersler.Add(ders);
                 await _context.SaveChangesAsync();
                 return RedirectToAction("Index");
             }

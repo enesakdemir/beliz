@@ -4,20 +4,53 @@
     ViewData["Title"] = "Yeni Ders Ekle";
 }
 
-<h2>📚 Yeni Ders Ekle</h2>
-
-<form asp-action="Create" method="post">
-    <div class="form-group">
-        <label asp-for="DersAdi" class="control-label"></label>
-        <input asp-for="DersAdi" class="form-control" id="DersAdi" required />
-        <span asp-validation-for="DersAdi" class="text-danger"></span>
+<div class="container-fluid">
+     <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>@ViewData["Title"]</h2>
+        <a asp-action="Index" class="btn btn-secondary">
+             <i class='bx bx-arrow-back'></i> Ders Listesine Dön
+        </a>
     </div>
 
-    <div class="form-group mt-3">
-        <button type="submit" class="btn btn-success">Dersi Ekle</button>
-        <a asp-action="Index" class="btn btn-secondary">Geri</a>
+    <div class="row">
+        <div class="col-md-6"> @* Formu biraz daraltalım *@
+            <div class="card">
+                 <div class="card-body">
+                    <form asp-action="Create">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="DersAdi" class="form-label"></label>
+                            <input asp-for="DersAdi" class="form-control" />
+                            <span asp-validation-for="DersAdi" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="Kredi" class="form-label"></label>
+                            <input asp-for="Kredi" class="form-control" type="number"/>
+                            <span asp-validation-for="Kredi" class="text-danger"></span>
+                        </div>
+                         <div class="mb-3">
+                            <label asp-for="Bolum" class="form-label"></label>
+                            <input asp-for="Bolum" class="form-control" />
+                            <span asp-validation-for="Bolum" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="HaftalikDersSaati" class="form-label"></label>
+                            <input asp-for="HaftalikDersSaati" class="form-control" type="number"/>
+                            <span asp-validation-for="HaftalikDersSaati" class="text-danger"></span>
+                        </div>
+
+                        <div class="mt-4">
+                             <button type="submit" class="btn btn-success">
+                                 <i class='bx bx-save'></i> Kaydet
+                             </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
     </div>
-</form>
+</div>
 
 @section Scripts {
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}

@@ -1,8 +1,16 @@
 {
   "Files": [
     {
-      "Id": "C:\\Users\\ENES\\Desktop\\DersProgramiMVCccotodağıttım aam olmadı basa donmek ıcın bıraktıgım dosya\\obj\\Debug\\net8.0\\scopedcss\\projectbundle\\DersProgramiMVC.bundle.scp.css",
+      "Id": "C:\\Users\\ENES\\Desktop\\beliz\\obj\\Debug\\net8.0\\scopedcss\\projectbundle\\DersProgramiMVC.bundle.scp.css",
       "PackagePath": "staticwebassets\\DersProgramiMVC.bundle.scp.css"
+    },
+    {
+      "Id": "C:\\Users\\ENES\\Desktop\\beliz\\wwwroot\\css\\site.css",
+      "PackagePath": "staticwebassets\\css\\site.css"
+    },
+    {
+      "Id": "C:\\Users\\ENES\\Desktop\\beliz\\wwwroot\\images\\default-profile.svg",
+      "PackagePath": "staticwebassets\\images\\default-profile.svg"
     },
     {
       "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.DersProgramiMVC.Microsoft.AspNetCore.StaticWebAssets.props",

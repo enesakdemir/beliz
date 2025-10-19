@@ -24,12 +24,12 @@
                 <td>@item.DersAdi</td>
                 <td>@item.Kredi</td>
                 <td>
-                    @if (item.Ogretmenler != null && item.Ogretmenler.Any())
+                    @if (item.DersOgretmenler != null && item.DersOgretmenler.Any())
                     {
                         <ul class="list-unstyled">
-                            @foreach (var ogretmen in item.Ogretmenler)
+                            @foreach (var dersOgretmen in item.DersOgretmenler)
                             {
-                                <li>👨‍🏫 @ogretmen.AdSoyad</li>
+                                <li>👨‍🏫 @dersOgretmen.Ogretmen?.AdSoyad</li>
                             }
                         </ul>
                     }

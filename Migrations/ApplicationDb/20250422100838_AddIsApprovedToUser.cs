@@ -2,28 +2,28 @@
 
 #nullable disable
 
-namespace DersProgramiMVC.Migrations
+namespace DersProgramiMVC.Migrations.ApplicationDb
 {
     /// <inheritdoc />
-    public partial class AddBolumToDers : Migration
+    public partial class AddIsApprovedToUser : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.AddColumn<string>(
-                name: "Bolum",
-                table: "Dersler",
-                type: "nvarchar(max)",
+            migrationBuilder.AddColumn<bool>(
+                name: "IsApproved",
+                table: "AspNetUsers",
+                type: "bit",
                 nullable: false,
-                defaultValue: "");
+                defaultValue: false);
         }
 
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropColumn(
-                name: "Bolum",
-                table: "Dersler");
+                name: "IsApproved",
+                table: "AspNetUsers");
         }
     }
 }

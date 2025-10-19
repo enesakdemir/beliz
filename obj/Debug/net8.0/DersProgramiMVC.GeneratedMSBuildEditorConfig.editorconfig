@@ -17,135 +17,187 @@ build_property._SupportedPlatformList = Linux,macOS,Windows
 build_property._SupportedPlatformList = Linux,macOS,Windows
 build_property.RootNamespace = DersProgramiMVC
 build_property.RootNamespace = DersProgramiMVC
-build_property.ProjectDir = C:\Users\ENES\Desktop\DersProgramiMVCccotodağıttım aam olmadı basa donmek ıcın bıraktıgım dosya\
+build_property.ProjectDir = c:\Users\ENES\Desktop\beliz\
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = 
 build_property.RazorLangVersion = 8.0
 build_property.SupportLocalizedComponentNames = 
 build_property.GenerateRazorMetadataSourceChecksumAttributes = 
-build_property.MSBuildProjectDirectory = C:\Users\ENES\Desktop\DersProgramiMVCccotodağıttım aam olmadı basa donmek ıcın bıraktıgım dosya
+build_property.MSBuildProjectDirectory = c:\Users\ENES\Desktop\beliz
 build_property._RazorSourceGeneratorDebug = 
 
-[C:/Users/ENES/Desktop/DersProgramiMVCccotodağıttım aam olmadı basa donmek ıcın bıraktıgım dosya/Views/Ayarlar/Index.cshtml]
+[c:/Users/ENES/Desktop/beliz/Views/Account/Login.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxMb2dpbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[c:/Users/ENES/Desktop/beliz/Views/Account/PendingApprovals.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxQZW5kaW5nQXBwcm92YWxzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[c:/Users/ENES/Desktop/beliz/Views/Account/Profile.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxQcm9maWxlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[c:/Users/ENES/Desktop/beliz/Views/Account/Register.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxSZWdpc3Rlci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[c:/Users/ENES/Desktop/beliz/Views/Admin/EditUser.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cRWRpdFVzZXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[c:/Users/ENES/Desktop/beliz/Views/Admin/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[c:/Users/ENES/Desktop/beliz/Views/Admin/PendingTeachers.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cUGVuZGluZ1RlYWNoZXJzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[c:/Users/ENES/Desktop/beliz/Views/Ayarlar/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQXlhcmxhclxJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/ENES/Desktop/DersProgramiMVCccotodağıttım aam olmadı basa donmek ıcın bıraktıgım dosya/Views/Dersler/Create.cshtml]
+[c:/Users/ENES/Desktop/beliz/Views/Dersler/Create.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGVyc2xlclxDcmVhdGUuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/ENES/Desktop/DersProgramiMVCccotodağıttım aam olmadı basa donmek ıcın bıraktıgım dosya/Views/Dersler/Delete.cshtml]
+[c:/Users/ENES/Desktop/beliz/Views/Dersler/Delete.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGVyc2xlclxEZWxldGUuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/ENES/Desktop/DersProgramiMVCccotodağıttım aam olmadı basa donmek ıcın bıraktıgım dosya/Views/Dersler/Edit.cshtml]
+[c:/Users/ENES/Desktop/beliz/Views/Dersler/Edit.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGVyc2xlclxFZGl0LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/ENES/Desktop/DersProgramiMVCccotodağıttım aam olmadı basa donmek ıcın bıraktıgım dosya/Views/Dersler/Index.cshtml]
+[c:/Users/ENES/Desktop/beliz/Views/Dersler/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGVyc2xlclxJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/ENES/Desktop/DersProgramiMVCccotodağıttım aam olmadı basa donmek ıcın bıraktıgım dosya/Views/DersProgrami/Create.cshtml]
+[c:/Users/ENES/Desktop/beliz/Views/DersProgrami/Create.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGVyc1Byb2dyYW1pXENyZWF0ZS5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/ENES/Desktop/DersProgramiMVCccotodağıttım aam olmadı basa donmek ıcın bıraktıgım dosya/Views/DersProgrami/Delete.cshtml]
+[c:/Users/ENES/Desktop/beliz/Views/DersProgrami/Delete.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGVyc1Byb2dyYW1pXERlbGV0ZS5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/ENES/Desktop/DersProgramiMVCccotodağıttım aam olmadı basa donmek ıcın bıraktıgım dosya/Views/DersProgrami/Details.cshtml]
+[c:/Users/ENES/Desktop/beliz/Views/DersProgrami/Details.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGVyc1Byb2dyYW1pXERldGFpbHMuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/ENES/Desktop/DersProgramiMVCccotodağıttım aam olmadı basa donmek ıcın bıraktıgım dosya/Views/DersProgrami/Edit.cshtml]
+[c:/Users/ENES/Desktop/beliz/Views/DersProgrami/Edit.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGVyc1Byb2dyYW1pXEVkaXQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/ENES/Desktop/DersProgramiMVCccotodağıttım aam olmadı basa donmek ıcın bıraktıgım dosya/Views/DersProgrami/Index.cshtml]
+[c:/Users/ENES/Desktop/beliz/Views/DersProgrami/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGVyc1Byb2dyYW1pXEluZGV4LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/ENES/Desktop/DersProgramiMVCccotodağıttım aam olmadı basa donmek ıcın bıraktıgım dosya/Views/Ders/Create.cshtml]
+[c:/Users/ENES/Desktop/beliz/Views/DersProgrami/PdfTemplate.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGVyc1Byb2dyYW1pXFBkZlRlbXBsYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[c:/Users/ENES/Desktop/beliz/Views/Ders/Create.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGVyc1xDcmVhdGUuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/ENES/Desktop/DersProgramiMVCccotodağıttım aam olmadı basa donmek ıcın bıraktıgım dosya/Views/Ders/Delete.cshtml]
+[c:/Users/ENES/Desktop/beliz/Views/Ders/Delete.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGVyc1xEZWxldGUuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/ENES/Desktop/DersProgramiMVCccotodağıttım aam olmadı basa donmek ıcın bıraktıgım dosya/Views/Ders/Details.cshtml]
+[c:/Users/ENES/Desktop/beliz/Views/Ders/Details.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGVyc1xEZXRhaWxzLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/ENES/Desktop/DersProgramiMVCccotodağıttım aam olmadı basa donmek ıcın bıraktıgım dosya/Views/Ders/Edit.cshtml]
+[c:/Users/ENES/Desktop/beliz/Views/Ders/Edit.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGVyc1xFZGl0LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/ENES/Desktop/DersProgramiMVCccotodağıttım aam olmadı basa donmek ıcın bıraktıgım dosya/Views/Ders/Index.cshtml]
+[c:/Users/ENES/Desktop/beliz/Views/Ders/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGVyc1xJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/ENES/Desktop/DersProgramiMVCccotodağıttım aam olmadı basa donmek ıcın bıraktıgım dosya/Views/Home/Index.cshtml]
+[c:/Users/ENES/Desktop/beliz/Views/Home/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/ENES/Desktop/DersProgramiMVCccotodağıttım aam olmadı basa donmek ıcın bıraktıgım dosya/Views/Home/Privacy.cshtml]
+[c:/Users/ENES/Desktop/beliz/Views/Home/Privacy.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQcml2YWN5LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/ENES/Desktop/DersProgramiMVCccotodağıttım aam olmadı basa donmek ıcın bıraktıgım dosya/Views/Ogretmen/Create.cshtml]
+[c:/Users/ENES/Desktop/beliz/Views/Ogretmenler/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT2dyZXRtZW5sZXJcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[c:/Users/ENES/Desktop/beliz/Views/Ogretmen/Create.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT2dyZXRtZW5cQ3JlYXRlLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/ENES/Desktop/DersProgramiMVCccotodağıttım aam olmadı basa donmek ıcın bıraktıgım dosya/Views/Ogretmen/Delete.cshtml]
+[c:/Users/ENES/Desktop/beliz/Views/Ogretmen/Delete.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT2dyZXRtZW5cRGVsZXRlLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/ENES/Desktop/DersProgramiMVCccotodağıttım aam olmadı basa donmek ıcın bıraktıgım dosya/Views/Ogretmen/Details.cshtml]
+[c:/Users/ENES/Desktop/beliz/Views/Ogretmen/DersProgrami.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT2dyZXRtZW5cRGVyc1Byb2dyYW1pLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[c:/Users/ENES/Desktop/beliz/Views/Ogretmen/Details.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT2dyZXRtZW5cRGV0YWlscy5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/ENES/Desktop/DersProgramiMVCccotodağıttım aam olmadı basa donmek ıcın bıraktıgım dosya/Views/Ogretmen/Edit.cshtml]
+[c:/Users/ENES/Desktop/beliz/Views/Ogretmen/Edit.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT2dyZXRtZW5cRWRpdC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/ENES/Desktop/DersProgramiMVCccotodağıttım aam olmadı basa donmek ıcın bıraktıgım dosya/Views/Ogretmen/Index.cshtml]
+[c:/Users/ENES/Desktop/beliz/Views/Ogretmen/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT2dyZXRtZW5cSW5kZXguY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/ENES/Desktop/DersProgramiMVCccotodağıttım aam olmadı basa donmek ıcın bıraktıgım dosya/Views/Shared/Error.cshtml]
+[c:/Users/ENES/Desktop/beliz/Views/Ogretmen/PendingEmails.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT2dyZXRtZW5cUGVuZGluZ0VtYWlscy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[c:/Users/ENES/Desktop/beliz/Views/Pdf/DersProgrami.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGRmXERlcnNQcm9ncmFtaS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[c:/Users/ENES/Desktop/beliz/Views/Profil/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvZmlsXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[c:/Users/ENES/Desktop/beliz/Views/Shared/Error.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/ENES/Desktop/DersProgramiMVCccotodağıttım aam olmadı basa donmek ıcın bıraktıgım dosya/Views/Shared/_FormLayout.cshtml]
+[c:/Users/ENES/Desktop/beliz/Views/Shared/_FormLayout.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9Gb3JtTGF5b3V0LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/ENES/Desktop/DersProgramiMVCccotodağıttım aam olmadı basa donmek ıcın bıraktıgım dosya/Views/Shared/_ValidationScriptsPartial.cshtml]
+[c:/Users/ENES/Desktop/beliz/Views/Shared/_ValidationScriptsPartial.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/ENES/Desktop/DersProgramiMVCccotodağıttım aam olmadı basa donmek ıcın bıraktıgım dosya/Views/Siniflar/Create.cshtml]
+[c:/Users/ENES/Desktop/beliz/Views/Siniflar/Create.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2luaWZsYXJcQ3JlYXRlLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/ENES/Desktop/DersProgramiMVCccotodağıttım aam olmadı basa donmek ıcın bıraktıgım dosya/Views/Siniflar/Edit.cshtml]
+[c:/Users/ENES/Desktop/beliz/Views/Siniflar/Edit.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2luaWZsYXJcRWRpdC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/ENES/Desktop/DersProgramiMVCccotodağıttım aam olmadı basa donmek ıcın bıraktıgım dosya/Views/Siniflar/Index.cshtml]
+[c:/Users/ENES/Desktop/beliz/Views/Siniflar/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2luaWZsYXJcSW5kZXguY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/ENES/Desktop/DersProgramiMVCccotodağıttım aam olmadı basa donmek ıcın bıraktıgım dosya/Views/_ViewImports.cshtml]
+[c:/Users/ENES/Desktop/beliz/Views/_ViewImports.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/ENES/Desktop/DersProgramiMVCccotodağıttım aam olmadı basa donmek ıcın bıraktıgım dosya/Views/_ViewStart.cshtml]
+[c:/Users/ENES/Desktop/beliz/Views/_ViewStart.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/ENES/Desktop/DersProgramiMVCccotodağıttım aam olmadı basa donmek ıcın bıraktıgım dosya/Views/Shared/_Layout.cshtml]
+[c:/Users/ENES/Desktop/beliz/Views/Shared/_Layout.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = b-slougf3njk

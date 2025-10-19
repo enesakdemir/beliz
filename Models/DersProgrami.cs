@@ -29,8 +29,8 @@ namespace DersProgramiMVC.Models
         public TimeSpan BaslangicSaati { get; set; } = new TimeSpan(8, 30, 0);
 
         [Required]
-      public TimeSpan Sure { get; set; }
-
+        [Range(40, 120, ErrorMessage = "Süre 40 ile 120 dakika arasında olmalıdır.")]
+        public int Sure { get; set; }
 
         // **ForeignKey bağlantıları**
         public Ders? Ders { get; set; }  // Nullable '?' ekledim

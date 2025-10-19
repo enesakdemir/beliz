@@ -1,0 +1,237 @@
+@model IEnumerable<DersProgramiMVC.Models.DersProgrami>
+
+@{
+    ViewData["Title"] = "Öğretmen Ders Programı";
+    var ogretmen = ViewBag.Ogretmen as DersProgramiMVC.Models.Ogretmen ?? new DersProgramiMVC.Models.Ogretmen { AdSoyad = "Bulunamadı" };
+    var siniflar = ViewBag.Siniflar as List<DersProgramiMVC.Models.Sinif> ?? new List<DersProgramiMVC.Models.Sinif>();
+    var gunler = ViewBag.Gunler as string[] ?? Array.Empty<string>();
+    var saatler = ViewBag.Saatler as string[] ?? Array.Empty<string>();
+    var musaitlikler = ViewBag.Musaitlikler as List<DersProgramiMVC.Models.OgretmenMusaitlik> ?? new List<DersProgramiMVC.Models.OgretmenMusaitlik>();
+}
+
+@if (ogretmen == null)
+{
+    <div class="alert alert-danger">Öğretmen bilgisi bulunamadı.</div>
+    return;
+}
+
+<div class="container-fluid">
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0 text-gray-800">@ogretmen?.AdSoyad - Ders Programı</h1>
+        <div>
+            <button type="button" class="btn btn-success shadow-sm" data-bs-toggle="modal" data-bs-target="#musaitlikModal">
+                <i class="bx bx-time me-2"></i> Müsaitlik Düzenle
+            </button>
+            <a asp-action="DownloadDersProgramiPdf" asp-route-id="@ogretmen?.OgretmenID" class="btn btn-primary shadow-sm ms-2">
+                <i class="bx bx-download me-2"></i> PDF İndir
+            </a>
+            <a asp-action="Index" class="btn btn-secondary shadow-sm ms-2">
+                <i class="bx bx-arrow-back me-2"></i> Geri Dön
+            </a>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <p class="text-muted mb-0">@ogretmen?.Bolum bölümü öğretmeni</p>
+        </div>
+    </div>
+
+    <div class="card shadow mb-4">
+        <div class="card-header py-3 d-flex justify-content-between align-items-center">
+            <h6 class="m-0 font-weight-bold text-primary">Haftalık Ders Programı</h6>
+            <div class="d-flex gap-2 align-items-center">
+                <span class="text-muted">Sınıf Filtresi:</span>
+                <select id="sinifFilter" class="form-select form-select-sm" style="width: 120px;">
+                    <option value="">Tüm Sınıflar</option>
+                    @foreach (var sinif in siniflar)
+                    {
+                        <option value="@sinif?.SinifAdi">@sinif?.SinifAdi</option>
+                    }
+                </select>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered text-center">
+                    <thead>
+                        <tr class="bg-light">
+                            <th style="width: 100px; vertical-align: middle;">Saat</th>
+                            @if (gunler != null)
+                            {
+                                @foreach (var gun in gunler)
+                                {
+                                    <th style="vertical-align: middle;">@gun</th>
+                                }
+                            }
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (saatler != null)
+                        {
+                            @foreach (var saat in saatler)
+                            {
+                                var currentTimeSlot = TimeSpan.Parse(saat); // Saati TimeSpan'a çevir
+                                <tr>
+                                    <td class="fw-medium" style="vertical-align: middle;">@saat</td>
+                                    @if (gunler != null)
+                                    {
+                                        @foreach (var gun in gunler)
+                                        {
+                                            // Bu hücreye ait dersleri bul
+                                            var derslerBuSaat = Model.Where(d => d.Gun == gun && 
+                                                                               TimeSpan.Parse(saat) == d.BaslangicSaati)
+                                                                 .ToList();
+                                            
+                                            if (derslerBuSaat.Any()) // Eğer bu saatte ders(ler) varsa
+                                            {
+                                                // Şimdilik sadece ilk bulunan dersi gösterelim (normalde tek olmalı)
+                                                var ders = derslerBuSaat.First(); 
+                                                <td style="vertical-align: middle;" class="@(ders.OgretmenID == ogretmen?.OgretmenID ? "bg-success-subtle" : "")" data-sinif="@ders.Sinif?.SinifAdi">
+                                                    <div class="d-flex flex-column">
+                                                        <span class="fw-medium text-primary">@ders.Ders?.DersAdi</span>
+                                                        <span class="badge bg-info text-white mb-1">@ders.Sinif?.SinifAdi</span>
+                                                        <small class="@(ders.OgretmenID == ogretmen?.OgretmenID ? "text-success" : "text-info")">
+                                                            @(ders.OgretmenID == ogretmen?.OgretmenID ? "Öğretmen" : ders.Ogretmen?.AdSoyad)
+                                                        </small>
+                                                    </div>
+                                                </td>
+                                            }
+                                            else // Bu saatte ders yoksa
+                                            {
+                                                <td class="text-muted" style="vertical-align: middle;">-</td>
+                                            }
+                                        }
+                                    }
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Müsaitlik Düzenleme Modal -->
+<div class="modal fade" id="musaitlikModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Müsaitlik Düzenle</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="table-responsive">
+                    <table class="table table-bordered text-center">
+                        <thead>
+                            <tr>
+                                <th>Saat</th>
+                                @foreach (var gun in gunler)
+                                {
+                                    <th>@gun</th>
+                                }
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var saat in saatler)
+                            {
+                                <tr>
+                                    <td>@saat</td>
+                                    @foreach (var gun in gunler)
+                                    {
+                                        var musaitlik = musaitlikler.FirstOrDefault(m => 
+                                            m.Gun == gun && 
+                                            m.BaslangicSaati == TimeSpan.Parse(saat));
+                                        
+                                        <td>
+                                            <div class="form-check d-flex justify-content-center">
+                                                <input type="checkbox" 
+                                                       class="form-check-input musaitlik-checkbox" 
+                                                       data-gun="@gun" 
+                                                       data-saat="@saat"
+                                                       @(musaitlik == null ? "checked" : "")>
+                                            </div>
+                                        </td>
+                                    }
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                <div class="text-muted small mt-2">
+                    <i class="bx bx-info-circle"></i>
+                    İşaretli olmayan saatler müsait olmadığınız zamanları gösterir.
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">İptal</button>
+                <button type="button" class="btn btn-primary" id="saveMusaitlik">Kaydet</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .table th {
+        background-color: #f8f9fa;
+        font-weight: 600;
+    }
+    
+    .fw-medium {
+        font-weight: 500;
+    }
+
+    .bg-success-subtle {
+        background-color: rgba(25, 135, 84, 0.1);
+    }
+</style>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            $('#sinifFilter').change(function() {
+                var selectedSinif = $(this).val();
+                
+                if (selectedSinif) {
+                    // Seçili sınıfa ait olmayan dersleri gizle
+                    $('td[data-sinif]').each(function() {
+                        var sinif = $(this).data('sinif');
+                        $(this).toggle(sinif === selectedSinif);
+                    });
+                } else {
+                    // Tüm dersleri göster
+                    $('td[data-sinif]').show();
+                }
+            });
+
+            // Müsaitlik kaydetme
+            $('#saveMusaitlik').click(function() {
+                var musaitlikler = [];
+                $('.musaitlik-checkbox:not(:checked)').each(function() {
+                    musaitlikler.push({
+                        gun: $(this).data('gun'),
+                        saat: $(this).data('saat')
+                    });
+                });
+
+                $.ajax({
+                    url: '@Url.Action("UpdateMusaitlik", "Ogretmen", new { id = ogretmen?.OgretmenID })',
+                    type: 'POST',
+                    data: JSON.stringify(musaitlikler),
+                    contentType: 'application/json',
+                    success: function(response) {
+                        if (response.success) {
+                            location.reload();
+                        } else {
+                            alert('Müsaitlik güncellenirken bir hata oluştu.');
+                        }
+                    },
+                    error: function() {
+                        alert('Müsaitlik güncellenirken bir hata oluştu.');
+                    }
+                });
+            });
+        });
+    </script>
+} 

@@ -1,0 +1,83 @@
+@model DersProgramiMVC.Models.ViewModels.EditUserViewModel
+
+@{
+    ViewData["Title"] = "Kullanıcı Düzenle";
+}
+
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Kullanıcı Düzenle</h2>
+        <a asp-action="Index" class="btn btn-secondary">
+            <i class='bx bx-arrow-back'></i> Geri Dön
+        </a>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <form asp-action="EditUser" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <input type="hidden" asp-for="Id" />
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label asp-for="Email" class="form-label"></label>
+                            <input asp-for="Email" class="form-control" />
+                            <span asp-validation-for="Email" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="AdSoyad" class="form-label"></label>
+                            <input asp-for="AdSoyad" class="form-control" />
+                            <span asp-validation-for="AdSoyad" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Bolum" class="form-label"></label>
+                            <input asp-for="Bolum" class="form-control" />
+                            <span asp-validation-for="Bolum" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label asp-for="StudentNumber" class="form-label"></label>
+                            <input asp-for="StudentNumber" class="form-control" />
+                            <span asp-validation-for="StudentNumber" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="UserType" class="form-label"></label>
+                            <select asp-for="UserType" class="form-select" asp-items="Html.GetEnumSelectList<DersProgramiMVC.Models.UserType>()"></select>
+                            <span asp-validation-for="UserType" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="SelectedRoles" class="form-label"></label>
+                            <div class="border rounded p-3">
+                                @for (var i = 0; i < Model.AllRoles.Count; i++)
+                                {
+                                    <div class="form-check">
+                                        <input type="checkbox" name="SelectedRoles" value="@Model.AllRoles[i]"
+                                               @(Model.SelectedRoles.Contains(Model.AllRoles[i]) ? "checked" : "") class="form-check-input" />
+                                        <label class="form-check-label">@Model.AllRoles[i]</label>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-primary">
+                        <i class='bx bx-save'></i> Kaydet
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+} 

@@ -8,16 +8,29 @@
 <form asp-action="Edit" method="post">
     <input type="hidden" asp-for="DersID"/>
     <div class="form-group">
-        <label asp-for="DersAdi"></label>
-        <input asp-for="DersAdi" class="form-control"/>
+        <label asp-for="DersAdi">Ders Adı</label>
+        <input asp-for="DersAdi" class="form-control" required/>
     </div>
     <div class="form-group">
-        <label asp-for="Kredi"></label>
-        <input asp-for="Kredi" class="form-control"/>
+        <label asp-for="Kredi">Kredi</label>
+        <input asp-for="Kredi" class="form-control" required type="number" min="1" max="30"/>
     </div>
     <div class="form-group">
-        <label>Öğretmen Seç</label>
-        <select asp-for="Ogretmenler" class="form-control" multiple="multiple" asp-items="ViewBag.Ogretmenler"></select>
+        <label asp-for="Bolum">Bölüm</label>
+        <input asp-for="Bolum" class="form-control" required/>
     </div>
-    <button type="submit" class="btn btn-primary">Güncelle</button>
+    <div class="form-group">
+        <label>Öğretmenler</label>
+        <select name="ogretmenIDs" class="form-control" multiple="multiple">
+            @foreach (var ogretmen in ViewBag.Ogretmenler)
+            {
+                var selected = Model.DersOgretmenler?.Any(dersOgretmen => dersOgretmen.OgretmenID == ogretmen.OgretmenID) ?? false;
+                <option value="@ogretmen.OgretmenID" selected="@selected">@ogretmen.AdSoyad</option>
+            }
+        </select>
+    </div>
+    <div class="form-group mt-3">
+        <button type="submit" class="btn btn-primary">Güncelle</button>
+        <a asp-action="Index" class="btn btn-secondary">İptal</a>
+    </div>
 </form>

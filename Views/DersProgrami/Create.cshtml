@@ -4,85 +4,170 @@
     ViewData["Title"] = "Manuel Ders Ekle";
 }
 
-<h2>➕ Manuel Ders Ekle</h2>
+<div class="container">
+    <h2 class="mb-4">📚 Manuel Ders Ekle</h2>
 
-@using (Html.BeginForm("Create", "DersProgrami", FormMethod.Post))
-{
-    @Html.AntiForgeryToken()
+    <form asp-action="Create" method="post" id="dersProgramiForm" class="needs-validation" novalidate>
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
 
-    <div class="form-group mb-3">
-        <label for="DersID">Ders:</label>
-        @Html.DropDownListFor(model => model.DersID,
-            new SelectList(ViewBag.Dersler, "DersID", "DersAdi"),
-            "Seçiniz",
-            new { @class = "form-control", id = "DersID" })
-    </div>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label asp-for="DersID" class="form-label required">Ders</label>
+                    <select asp-for="DersID" class="form-select" asp-items="ViewBag.Dersler" required>
+                        <option value="">Seçiniz</option>
+                    </select>
+                    <div class="invalid-feedback">
+                        Lütfen bir ders seçiniz.
+                    </div>
+                    <span asp-validation-for="DersID" class="text-danger"></span>
+                </div>
+            </div>
 
-    <div class="form-group mb-3">
-        <label for="OgretmenID">Öğretmen:</label>
-        @Html.DropDownList("OgretmenID", new List<SelectListItem>
-        {
-            new SelectListItem { Text = "Seçiniz", Value = "" }
-        }, new { @class = "form-control", id = "OgretmenID" })
-    </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label asp-for="OgretmenID" class="form-label required">Öğretmen</label>
+                    <select asp-for="OgretmenID" class="form-select" required>
+                        <option value="">Önce ders seçiniz</option>
+                    </select>
+                    <div class="invalid-feedback">
+                        Lütfen bir öğretmen seçiniz.
+                    </div>
+                    <span asp-validation-for="OgretmenID" class="text-danger"></span>
+                </div>
+            </div>
 
-    <div class="form-group mb-3">
-        <label for="SinifID">Sınıf:</label>
-        @Html.DropDownListFor(model => model.SinifID,
-            new SelectList(ViewBag.Siniflar, "SinifID", "SinifAdi"),
-            "Seçiniz",
-            new { @class = "form-control" })
-    </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label asp-for="SinifID" class="form-label required">Sınıf</label>
+                    <select asp-for="SinifID" class="form-select" asp-items="ViewBag.Siniflar" required>
+                        <option value="">Seçiniz</option>
+                    </select>
+                    <div class="invalid-feedback">
+                        Lütfen bir sınıf seçiniz.
+                    </div>
+                    <span asp-validation-for="SinifID" class="text-danger"></span>
+                </div>
+            </div>
 
-    <div class="form-group mb-3">
-        <label for="Gun">Gün:</label>
-        @Html.DropDownListFor(model => model.Gun,
-            new SelectList(ViewBag.Gunler),
-            "Seçiniz",
-            new { @class = "form-control" })
-    </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label asp-for="Gun" class="form-label required">Gün</label>
+                    <select asp-for="Gun" class="form-select" asp-items="ViewBag.Gunler" required>
+                        <option value="">Seçiniz</option>
+                    </select>
+                    <div class="invalid-feedback">
+                        Lütfen bir gün seçiniz.
+                    </div>
+                    <span asp-validation-for="Gun" class="text-danger"></span>
+                </div>
+            </div>
 
-    <div class="form-group mb-3">
-        <label for="BaslangicSaati">Başlangıç Saati:</label>
-        <select name="BaslangicSaati" id="BaslangicSaati" class="form-control">
-            <option value="08:30:00">08:30</option>
-            <option value="09:30:00">09:30</option>
-            <option value="10:30:00">10:30</option>
-            <option value="11:30:00">11:30</option>
-            <option value="12:30:00">12:30</option>
-            <option value="13:30:00">13:30</option>
-            <option value="14:30:00">14:30</option>
-            <option value="15:30:00">15:30</option>
-        </select>
-    </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label asp-for="BaslangicSaati" class="form-label required">Başlangıç Saati</label>
+                    <select asp-for="BaslangicSaati" class="form-select" required>
+                        <option value="">Seçiniz</option>
+                        <option value="08:30">08:30</option>
+                        <option value="09:30">09:30</option>
+                        <option value="10:30">10:30</option>
+                        <option value="11:30">11:30</option>
+                        <option value="12:30">12:30</option>
+                        <option value="13:30">13:30</option>
+                        <option value="14:30">14:30</option>
+                    </select>
+                    <div class="invalid-feedback">
+                        Lütfen bir başlangıç saati seçiniz.
+                    </div>
+                    <span asp-validation-for="BaslangicSaati" class="text-danger"></span>
+                </div>
+            </div>
 
-    <div class="form-group mb-3">
-        <label for="Sure">Süre (Saat):</label>
-        <input type="number" name="Sure" id="Sure" class="form-control" value="1" min="1" max="8" />
-    </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label asp-for="Sure" class="form-label required">Süre (Dakika)</label>
+                    <input asp-for="Sure" class="form-control" type="number" value="40" min="40" max="120" step="40" required />
+                    <div class="invalid-feedback">
+                        Lütfen geçerli bir süre giriniz (40-120 dakika arası).
+                    </div>
+                    <span asp-validation-for="Sure" class="text-danger"></span>
+                </div>
+            </div>
+        </div>
 
-    <button type="submit" class="btn btn-primary">Kaydet</button>
-    <a href="@Url.Action("Index")" class="btn btn-secondary">İptal</a>
+        <div class="mt-4">
+            <button type="submit" class="btn btn-primary">💾 Kaydet</button>
+            <a asp-action="Index" class="btn btn-secondary">❌ İptal</a>
+        </div>
+    </form>
+</div>
+
+@section Styles {
+    <style>
+        .required:after {
+            content: " *";
+            color: red;
+        }
+    </style>
 }
 
 @section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    
     <script>
         $(document).ready(function () {
+            // Form validasyonu
+            (function () {
+                'use strict'
+                var forms = document.querySelectorAll('.needs-validation')
+                Array.prototype.slice.call(forms).forEach(function (form) {
+                    form.addEventListener('submit', function (event) {
+                        if (!form.checkValidity()) {
+                            event.preventDefault()
+                            event.stopPropagation()
+                        }
+                        form.classList.add('was-validated')
+                    }, false)
+                })
+            })()
+
+            // Ders seçildiğinde öğretmenleri getir
             $("#DersID").change(function () {
                 var dersId = $(this).val();
+                var ogretmenSelect = $("#OgretmenID");
+                
+                ogretmenSelect.empty();
+                ogretmenSelect.append('<option value="">Seçiniz</option>');
+                
                 if (dersId) {
-                    $.get("/DersProgrami/GetOgretmenlerByDers", { dersId: dersId }, function (data) {
-                        var select = $("#OgretmenID");
-                        select.empty();
-                        select.append($('<option></option>').val('').text('Seçiniz'));
-                        $.each(data, function (index, item) {
-                            select.append($('<option></option>').val(item.ogretmenID).text(item.adSoyad));
+                    $.get("/DersProgrami/GetOgretmenlerByDers", { dersId: dersId })
+                        .done(function (data) {
+                            $.each(data, function (i, item) {
+                                ogretmenSelect.append($('<option>', {
+                                    value: item.ogretmenID,
+                                    text: item.adSoyad
+                                }));
+                            });
+                        })
+                        .fail(function () {
+                            alert("Öğretmenler yüklenirken bir hata oluştu!");
                         });
-                    });
-                } else {
-                    $("#OgretmenID").html('<option value="">Seçiniz</option>');
                 }
+            });
+
+            // Form submit öncesi kontrol
+            $("#dersProgramiForm").submit(function (e) {
+                if (!$("#DersID").val() || !$("#OgretmenID").val() || !$("#SinifID").val() || 
+                    !$("#Gun").val() || !$("#BaslangicSaati").val() || !$("#Sure").val()) {
+                    e.preventDefault();
+                    alert("Lütfen tüm alanları doldurunuz!");
+                    return false;
+                }
+                return true;
             });
         });
     </script>
 }
+
+
+
